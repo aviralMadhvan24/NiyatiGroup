@@ -1,11 +1,13 @@
 import logoUrl from '../assets/niyati-logo-print.png';
+import { EMAIL, OFFICES, PHONES, TAGLINE } from '../config/site';
 
 // Builds an A4 report on Niyati Group letterhead. jsPDF is loaded only when someone asks for a PDF.
 // Its built-in fonts have no rupee sign, so amounts are written as "Rs."
 const clean = (text) => String(text).replace(/₹/g, 'Rs. ').replace(/[–—]/g, '-');
 
-const BURGUNDY = [125, 34, 56];
-const INK = [36, 38, 43];
+const NAVY = [10, 47, 92];
+const GOLD = [222, 161, 27];
+const INK = [20, 32, 48];
 const GREY = [95, 98, 105];
 const LINE = [221, 216, 214];
 
@@ -30,25 +32,24 @@ const drawLogo = (doc, logo, y, height) => {
 
 // Full letterhead, first page only. Returns where the content starts.
 const drawLetterhead = (doc, logo) => {
-  doc.setFillColor(...BURGUNDY).rect(0, 0, 210, 3, 'F');
+  doc.setFillColor(...NAVY).rect(0, 0, 210, 3, 'F');
   const x = drawLogo(doc, logo, 9, 27);
   doc.setFont('helvetica', 'bold').setFontSize(20).setTextColor(...INK).text('Niyati Group', x, 20);
-  doc.setFont('helvetica', 'normal').setFontSize(9.5).setTextColor(...BURGUNDY);
-  doc.text('Tax Consultancy  |  Loan Assistance  |  Recruitment', x, 26.5);
+  doc.setFont('helvetica', 'normal').setFontSize(9.5).setTextColor(...NAVY);
+  doc.text(TAGLINE, x, 26.5);
 
   doc.setFontSize(8.5).setTextColor(...GREY);
   [
-    'Rajni Niwas, 616, Ganesh Nagar', 'Bareilly, Uttar Pradesh 243001',
-    '+91 9997070599, +91 7060439854', 'niyatigroup1@gmail.com', 'www.niyatigroup.co.in',
-  ].forEach((line, i) => doc.text(line, RIGHT, 14 + i * 4.6, { align: 'right' }));
+    ...OFFICES.flatMap(({ lines }) => lines), PHONES.map(({ label }) => label).join(', '), `${EMAIL}  |  www.niyatigroup.co.in`,
+  ].forEach((line, i) => doc.text(line, RIGHT, 12 + i * 4.6, { align: 'right' }));
 
-  doc.setDrawColor(...BURGUNDY).setLineWidth(0.6).line(LEFT, 40, RIGHT, 40);
+  doc.setDrawColor(...GOLD).setLineWidth(0.6).line(LEFT, 40, RIGHT, 40);
   return 51;
 };
 
 // Short header for the pages after the first.
 const drawRunningHeader = (doc, logo, title) => {
-  doc.setFillColor(...BURGUNDY).rect(0, 0, 210, 3, 'F');
+  doc.setFillColor(...NAVY).rect(0, 0, 210, 3, 'F');
   const x = drawLogo(doc, logo, 7, 12);
   doc.setFont('helvetica', 'bold').setFontSize(11).setTextColor(...INK).text('Niyati Group', x, 14.5);
   doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(...GREY).text(title, RIGHT, 14.5, { align: 'right' });
@@ -90,7 +91,7 @@ export const downloadReport = async ({ title, fileName, person, sections, notes 
 
   sections.forEach(({ heading: sectionTitle, rows }) => {
     room(18);
-    doc.setFont('helvetica', 'bold').setFontSize(11).setTextColor(...BURGUNDY).text(clean(sectionTitle), LEFT, y);
+    doc.setFont('helvetica', 'bold').setFontSize(11).setTextColor(...NAVY).text(clean(sectionTitle), LEFT, y);
     y += 2.5;
     doc.setDrawColor(...LINE).setLineWidth(0.3).line(LEFT, y, RIGHT, y);
     y += 5.5;

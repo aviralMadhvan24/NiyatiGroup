@@ -29,7 +29,7 @@ const Faq = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20">
       
       <div className="relative z-10 container mx-auto px-4 md:px-6">
         {/* Header */}
@@ -45,7 +45,7 @@ const Faq = () => {
               </motion.div>
               
               <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">
-                Got <span className="text-teal-600">Questions?</span> We have Answers
+                Got <span className="text-gold-600">Questions?</span> We have Answers
               </h1>
               <p className="text-lg text-slate-500 mb-10 leading-relaxed font-medium">
                 Find quick answers to common questions about our tax, loan, and recruitment services. If you can't find what you're looking for, feel free to reach out.

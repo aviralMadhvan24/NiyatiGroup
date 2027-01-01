@@ -50,11 +50,11 @@ const AdminApplications = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20 px-4">
       <div className="container mx-auto max-w-5xl relative z-10">
         <header className="mb-12">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-             <h1 className="text-4xl font-black text-slate-800 mb-2">Job <span className="text-teal-600">Applicants</span></h1>
+             <h1 className="text-4xl font-black text-slate-800 mb-2">Job <span className="text-gold-600">Applicants</span></h1>
              <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">
                 {applications.length} Candidates for Specific Roles
              </p>

@@ -68,7 +68,7 @@ const LoanOffers = () => {
                 Featured Financial Offers
               </div>
               <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">
-                Current <span className="text-teal-600">Loan</span> Offers
+                Current <span className="text-gold-600">Loan</span> Offers
               </h1>
               <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">
                 Take advantage of exclusive rates and flexible terms from our partner banks. Limited time availability on these featured products.

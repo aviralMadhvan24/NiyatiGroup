@@ -51,11 +51,11 @@ const Tax = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20">
       
       <div className="relative z-10">
         {/* Hero Section */}
-        <section className="pt-20 pb-20 text-center">
+        <section className="pt-8 pb-14 text-center">
           <div className="container mx-auto px-4 md:px-6">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-3xl mx-auto">
               <motion.div className="inline-flex items-center px-4 py-2 mb-6 font-bold rounded-full text-teal-700 bg-teal-50 border border-teal-100 shadow-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
@@ -66,7 +66,7 @@ const Tax = () => {
                 Expert Tax Solutions
               </motion.div>
               
-              <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">Tax <span className="text-teal-600">Services</span></h1>
+              <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">Tax <span className="text-gold-600">Services</span></h1>
               <p className="text-lg text-slate-500 mb-10 leading-relaxed">
                 Comprehensive tax solutions for individuals and businesses, delivered with precision and deep expertise.
               </p>
@@ -122,8 +122,8 @@ const Tax = () => {
         <section className="py-20 bg-white/40 backdrop-blur-sm border-y border-teal-50">
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold text-slate-800">Our <span className="text-teal-600">Specializations</span></h2>
-              <div className="w-16 h-1 bg-teal-600 mx-auto mt-4 rounded-full"></div>
+              <h2 className="text-3xl font-bold text-slate-800">Our <span className="text-gold-600">Specializations</span></h2>
+              <div className="w-16 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -166,7 +166,7 @@ const Tax = () => {
                   </motion.button>
                 </Link>
                 <a href="tel:+919997070599">
-                  <motion.button whileHover={{ scale: 1.05, bg: '#0f172a' }} whileTap={{ scale: 0.95 }} className="px-10 py-4 bg-slate-900 text-white rounded-xl font-bold shadow-2xl transition-all flex items-center justify-center gap-2">
+                  <motion.button whileHover={{ scale: 1.05, backgroundColor: 'var(--color-gold-400)' }} whileTap={{ scale: 0.95 }} className="px-10 py-4 bg-gold-500 text-teal-950 rounded-xl font-bold shadow-2xl transition-all flex items-center justify-center gap-2">
                     <FiPhone />
                     Call Our Experts
                   </motion.button>

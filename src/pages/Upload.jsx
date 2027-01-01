@@ -16,7 +16,7 @@ const Upload = () => {
                  Secure Transfer Gateway
                </div>
                <h1 className="text-4xl md:text-5xl font-black text-slate-800 mb-6">
-                 Document <span className="text-teal-600">Vault</span>
+                 Document <span className="text-gold-600">Vault</span>
                </h1>
                <p className="text-lg text-slate-500 font-medium leading-relaxed">
                  Upload your documents securely for tax filing and compliance services. Your data is encrypted and handled with extreme confidentiality.

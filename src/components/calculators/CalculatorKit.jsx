@@ -173,7 +173,7 @@ export const CalculatorPage = ({
             </p>
           </div>
 
-          <div ref={resultRef} className="lg:col-span-2 scroll-mt-20" aria-live="polite">
+          <div ref={resultRef} className="lg:col-span-2 scroll-mt-24 xl:scroll-mt-32" aria-live="polite">
             {result ? (
               <div className="niyati-card p-6 md:p-8 text-white">
                 <p className="text-sm font-bold text-teal-100">{result.headlineLabel}</p>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiDollarSign, FiCalendar, FiTrendingUp, FiRefreshCw, FiArrowRight } from 'react-icons/fi';
+import { FiCalendar, FiTrendingUp, FiRefreshCw, FiArrowRight } from 'react-icons/fi';
+import { FaRupeeSign } from 'react-icons/fa';
 import { LuCalculator } from 'react-icons/lu';
 import { useAuth } from '../context/AuthContext';
 import { saveLead } from '../lib/leads';
@@ -99,7 +100,7 @@ const EMICalculator = () => {
                 <LuCalculator className="mr-2" />
                 EMI Calculator
               </motion.div>
-              <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">Plan Your <span className="text-teal-600">Finances</span></h1>
+              <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">Plan Your <span className="text-gold-600">Finances</span></h1>
               <p className="text-lg text-slate-500 font-medium">Calculate your monthly EMI and view complete amortization schedule for any loan type.</p>
            </motion.div>
         </section>
@@ -235,7 +236,7 @@ const EMICalculator = () => {
                                 <p className="text-3xl font-black text-white">₹{emiResult.emi.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</p>
                              </div>
                              <div className="bg-teal-500/20 p-3 rounded-xl border border-white/10">
-                                <FiDollarSign className="text-xl text-teal-300" />
+                                <FaRupeeSign className="text-xl text-teal-300" />
                              </div>
                           </div>
 

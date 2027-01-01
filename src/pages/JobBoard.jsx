@@ -12,7 +12,8 @@ const endOfDay = (date) => {
   d.setHours(23, 59, 59, 999);
   return d;
 };
-import { FiBriefcase, FiMapPin, FiClock, FiCalendar, FiDollarSign, FiTrash2, FiEdit3, FiArrowRight } from 'react-icons/fi';
+import { FiBriefcase, FiMapPin, FiClock, FiCalendar, FiTrash2, FiEdit3, FiArrowRight } from 'react-icons/fi';
+import { FaRupeeSign } from 'react-icons/fa';
 
 const JobBoard = () => {
   const [jobs, setJobs] = useState([]);
@@ -127,7 +128,7 @@ const JobBoard = () => {
                 Career Opportunities
               </div>
               <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">
-                Join Our <span className="text-teal-600">Network</span>
+                Join Our <span className="text-gold-600">Network</span>
               </h1>
               <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">
                 Explore current job openings across our partner network. We help you find the right fit for your skills and career aspirations.
@@ -185,7 +186,7 @@ const JobBoard = () => {
                         </div>
                         {job.formattedSalary && (
                           <div className="flex items-center text-slate-500 font-bold">
-                            <FiDollarSign className="mr-2 text-teal-500" />
+                            <FaRupeeSign className="mr-2 text-teal-500" />
                             <span>{job.formattedSalary}{job.salaryType === 'monthly' ? "/month" : " LPA"}</span>
                           </div>
                         )}

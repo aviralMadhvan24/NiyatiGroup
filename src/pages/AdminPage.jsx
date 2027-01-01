@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiBriefcase, FiDollarSign, FiFileText, FiUsers, FiSettings, FiArrowRight, FiPieChart } from 'react-icons/fi';
+import { FiBriefcase, FiFileText, FiUsers, FiSettings, FiArrowRight, FiPieChart } from 'react-icons/fi';
+import { FaRupeeSign } from 'react-icons/fa';
 
 const AdminPage = () => {
   const adminModules = [
@@ -23,7 +24,7 @@ const AdminPage = () => {
       title: 'Loan Offers',
       description: 'Configure active financial lending products',
       path: '/addloan',
-      icon: <FiDollarSign />,
+      icon: <FaRupeeSign />,
       color: 'bg-emerald-50 text-emerald-600 border-emerald-100'
     },
     {
@@ -50,11 +51,11 @@ const AdminPage = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <header className="mb-12">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-             <h1 className="text-4xl font-black text-slate-800 mb-2">Admin <span className="text-teal-600">Dashboard</span></h1>
+             <h1 className="text-4xl font-black text-slate-800 mb-2">Admin <span className="text-gold-600">Dashboard</span></h1>
              <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">Manage your business operations</p>
           </motion.div>
         </header>

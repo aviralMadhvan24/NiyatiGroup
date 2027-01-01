@@ -1,7 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { OFFICES } from '../config/site';
+import logo from '../assets/niyati-logo-horizontal.webp';
 import { FIRST_SALARY_PERCENT, REGISTRATION_FEE } from '../config/placementFee';
-import { FiArrowLeft, FiCheck, FiLock, FiShield, FiUser, FiBook, FiBriefcase, FiDollarSign } from 'react-icons/fi';
+import { FiArrowLeft, FiCheck, FiLock, FiShield, FiUser, FiBook, FiBriefcase, FiTrendingUp } from 'react-icons/fi';
+import { FaRupeeSign } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
 const LegalPages = ({ page }) => {
@@ -22,12 +25,7 @@ const LegalPages = ({ page }) => {
           </button>
           
           <div className="flex items-center space-x-3">
-            <div className="bg-teal-600 w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-teal-600/20">
-              <img src="/logo3.png" alt="Logo" className="w-8 h-8" />
-            </div>
-            <span className="text-slate-800 font-black text-lg">
-              Niyati<span className="text-teal-600">Group</span>
-            </span>
+            <img src={logo} alt="Niyati Group" className="h-12 w-auto" />
           </div>
         </div>
       </nav>
@@ -72,7 +70,7 @@ const LegalPages = ({ page }) => {
             {/* Introduction */}
             <section className="mb-16">
               <h2 className="text-2xl font-black text-slate-800 mb-6 flex items-center">
-                <FiBriefcase className="mr-3 text-teal-600" />
+                <FiBriefcase className="mr-3 text-gold-600" />
                 About Niyati Group
               </h2>
               <p className="mb-8 text-slate-500 leading-relaxed font-medium">
@@ -83,8 +81,9 @@ const LegalPages = ({ page }) => {
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
                 {[
-                    { title: "Tax Services", desc: "Expert tax preparation, planning, and consulting.", icon: <FiDollarSign /> },
-                    { title: "Loan Assistance", desc: "Comprehensive loan solutions including business and mortgage.", icon: <FiDollarSign /> },
+                    { title: "Taxation & Compliance", desc: "Expert tax preparation, planning, and consulting.", icon: <FiBook /> },
+                    { title: "Loan Assistance", desc: "Comprehensive loan solutions including business and mortgage.", icon: <FaRupeeSign /> },
+                    { title: "Investment", desc: "Help planning savings, mutual funds and deposits.", icon: <FiTrendingUp /> },
                     { title: "Recruitment", desc: "Connecting talent with leading companies.", icon: <FiBriefcase /> }
                 ].map((s, i) => (
                     <div key={i} className="bg-teal-50/50 border border-teal-50 rounded-[2rem] p-6 transition-all hover:bg-teal-50">
@@ -101,7 +100,7 @@ const LegalPages = ({ page }) => {
             {/* Main Content */}
             <section>
               <h2 className="text-2xl font-black text-slate-800 mb-8 flex items-center">
-                <FiShield className="mr-4 text-teal-600" />
+                <FiShield className="mr-4 text-gold-600" />
                 {isTerms ? "Terms Governing Our Services" : "Your Privacy Matters"}
               </h2>
               
@@ -145,11 +144,9 @@ const LegalPages = ({ page }) => {
               <h2 className="text-2xl font-black text-slate-800 mb-8">Official Contact</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="bg-slate-50 rounded-[2rem] p-8 border border-slate-100">
-                  <h3 className="font-black text-slate-800 mb-3">Headquarters</h3>
+                  <h3 className="font-black text-slate-800 mb-3">Our Offices</h3>
                   <p className="text-slate-500 text-sm font-medium leading-relaxed mb-4">
-                    Rajni Niwas, 616, Ganesh Nagar,<br />
-                    Bareilly, Uttar Pradesh, 243001<br />
-                    India
+                    {OFFICES.map(({ name, lines }) => <span key={name} className="block mb-3"><strong>{name}</strong><br />{lines[0]}<br />{lines[1]}</span>)}
                   </p>
                 </div>
                 
@@ -180,12 +177,7 @@ const LegalPages = ({ page }) => {
           <div className="bg-slate-50 p-10 border-t border-slate-100 text-center">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto italic">
               <div className="flex items-center">
-                <div className="bg-teal-600 w-8 h-8 rounded-lg flex items-center justify-center shadow-lg">
-                  <img src="/logo3.png" alt="Logo" className="w-6 h-6" />
-                </div>
-                <span className="text-slate-800 font-black text-sm ml-3">
-                  Niyati<span className="text-teal-600">Group</span>
-                </span>
+                <img src={logo} alt="Niyati Group" className="h-10 w-auto" />
               </div>
               
               <div className="text-slate-400 text-[10px] font-bold uppercase tracking-widest">
