@@ -32,6 +32,10 @@ const AdminGenericApplications = lazy(() => import('./pages/AdminGenericApplicat
 const Calculators = lazy(() => import('./pages/Calculators.jsx'));
 const InvestmentCalculator = lazy(() => import('./pages/InvestmentCalculator.jsx'));
 const HealthInsuranceCalculator = lazy(() => import('./pages/HealthInsuranceCalculator.jsx'));
+const GstCalculator = lazy(() => import('./pages/GstCalculator.jsx'));
+const LoanEligibilityCalculator = lazy(() => import('./pages/LoanEligibilityCalculator.jsx'));
+const HraCalculator = lazy(() => import('./pages/HraCalculator.jsx'));
+const GoalCalculator = lazy(() => import('./pages/GoalCalculator.jsx'));
 const AdminCalculatorLeads = lazy(() => import('./pages/AdminCalculatorLeads.jsx'));
 
 const PageLoader = () => (
@@ -68,13 +72,18 @@ function App() {
             <Route path="/contact" element={<ProtectedRoute><Contact /></ProtectedRoute>} />
             {/* The upload page never sent files anywhere, so it is off until real storage exists. */}
             <Route path="/upload" element={<Navigate to="/contact" replace />} />
+            {/* Calculators are open to everyone; each form asks for a name and number. */}
             <Route path="/calculators" element={<Calculators />} />
-            <Route path="/investment-calculator" element={<ProtectedRoute><InvestmentCalculator /></ProtectedRoute>} />
-            <Route path="/health-insurance-calculator" element={<ProtectedRoute><HealthInsuranceCalculator /></ProtectedRoute>} />
+            <Route path="/gst-calculator" element={<GstCalculator />} />
+            <Route path="/hra-calculator" element={<HraCalculator />} />
+            <Route path="/goal-calculator" element={<GoalCalculator />} />
+            <Route path="/loans/eligibility" element={<LoanEligibilityCalculator />} />
+            <Route path="/investment-calculator" element={<InvestmentCalculator />} />
+            <Route path="/health-insurance-calculator" element={<HealthInsuranceCalculator />} />
             <Route path="/admin/calculatorleads" element={<AdminRoute><AdminCalculatorLeads /></AdminRoute>} />
             <Route path="/tax" element={<ProtectedRoute><Tax /></ProtectedRoute>} />
-            <Route path="/calculator" element={<ProtectedRoute><TaxCalculator /></ProtectedRoute>} />
-            <Route path="/loans/calculate" element={<ProtectedRoute><EMICalculator /></ProtectedRoute>} />
+            <Route path="/calculator" element={<TaxCalculator />} />
+            <Route path="/loans/calculate" element={<EMICalculator />} />
             <Route path="/apply" element={<ProtectedRoute><ApplyForm /></ProtectedRoute>} />
             <Route path="/genericapply" element={<ProtectedRoute><GenericApplyForm /></ProtectedRoute>} />
             

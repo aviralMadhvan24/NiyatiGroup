@@ -7,9 +7,12 @@ import { LEADS_COLLECTION } from '../lib/leads';
 const LABELS = {
   type: 'Type', income: 'Income', betterRegime: 'Better regime', tax: 'Tax', turnover: 'Turnover', profit: 'Profit',
   amount: 'Amount', rate: 'Rate %', years: 'Years', value: 'End value', plan: 'Plan', people: 'People', ages: 'Ages',
-  cover: 'Cover', estimate: 'Estimate', loanType: 'Loan', emi: 'EMI',
+  cover: 'Cover', estimate: 'Estimate', loanType: 'Loan', emi: 'EMI', gains: 'Capital gains', mode: 'Mode', gst: 'GST', total: 'Total',
+  monthlyIncome: 'Monthly income', eligible: 'Eligible up to', hra: 'HRA a year', rent: 'Rent a year', exempt: 'Exempt', city: 'City',
+  target: 'Goal', monthlySip: 'SIP needed',
 };
-const MONEY = ['income', 'tax', 'turnover', 'profit', 'amount', 'value', 'emi'];
+const MONEY = ['income', 'tax', 'turnover', 'profit', 'amount', 'value', 'emi', 'gains', 'gst', 'total',
+  'monthlyIncome', 'eligible', 'hra', 'rent', 'exempt', 'target', 'monthlySip'];
 const show = (key, value) => (MONEY.includes(key) ? `₹${Number(value).toLocaleString('en-IN')}` : String(value));
 const describe = (details = {}) => Object.entries(details).map(([k, v]) => `${LABELS[k] || k}: ${show(k, v)}`).join(' | ');
 const whatsappNumber = (phone) => `91${phone.replace(/\D/g, '').slice(-10)}`;
