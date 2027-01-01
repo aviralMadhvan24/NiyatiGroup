@@ -4,7 +4,15 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { db } from '../firebase';
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
-import { FiBriefcase, FiPhone, FiChevronRight, FiFileText, FiDollarSign, FiUsers } from 'react-icons/fi';
+import { FiBriefcase, FiPhone, FiChevronRight, FiFileText, FiDollarSign, FiUsers, FiCheckCircle, FiHome, FiPercent } from 'react-icons/fi';
+import CalculatorCard from '../components/calculators/CalculatorCard';
+
+const TOP_CALCULATORS = [
+  { path: '/calculator', icon: <FiFileText />, title: 'Income tax', text: 'Compare the old and new regimes and see your tax.' },
+  { path: '/gst-calculator', icon: <FiPercent />, title: 'GST', text: 'Add or remove GST from any price.' },
+  { path: '/loans/eligibility', icon: <FiCheckCircle />, title: 'Loan eligibility', text: 'See how much loan you could get.' },
+  { path: '/loans/calculate', icon: <FiHome />, title: 'Loan EMI', text: 'Work out the monthly EMI for any loan.' },
+];
 
 const Home = () => {
   const navigate = useNavigate();
@@ -185,6 +193,26 @@ const Home = () => {
             </div>
           </motion.div>
         </motion.div>
+      </section>
+
+      {/* Calculators */}
+      <section className="container mx-auto px-4 pb-20">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+            Free <span className="text-teal-600">Calculators</span>
+          </h2>
+          <div className="w-16 h-1 bg-teal-600 mx-auto rounded-full mb-5"></div>
+          <p className="text-slate-600">Get your result in a minute, with a PDF. No login needed.</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {TOP_CALCULATORS.map((calculator) => <CalculatorCard key={calculator.path} {...calculator} />)}
+        </div>
+        <div className="text-center mt-8">
+          <Link to="/calculators"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl transition-colors">
+            View all calculators <FiChevronRight />
+          </Link>
+        </div>
       </section>
 
       {/* Office Locations Section */}

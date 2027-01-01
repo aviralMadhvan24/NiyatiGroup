@@ -1,7 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import CalculatorCard from '../components/calculators/CalculatorCard';
 import {
-  FiArrowRight, FiCheckCircle, FiFileText, FiHeart, FiHome, FiKey, FiPercent, FiTarget, FiTrendingUp,
+  FiCheckCircle, FiFileText, FiHeart, FiHome, FiKey, FiPercent, FiTarget, FiTrendingUp,
 } from 'react-icons/fi';
 
 const GROUPS = [
@@ -31,15 +31,7 @@ const Calculators = () => (
           <h2 className="text-xl text-slate-800 mb-4">{heading}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {items.map(({ path, icon, title, text }) => (
-              <Link key={path} to={path}
-                className="bg-white p-5 rounded-2xl border border-teal-100 hover:border-teal-500 shadow-lg shadow-teal-900/5 transition-colors flex items-start gap-4">
-                <span className="text-2xl text-teal-600 mt-0.5" aria-hidden="true">{icon}</span>
-                <span className="flex-grow">
-                  <span className="block font-bold text-slate-800 mb-1">{title}</span>
-                  <span className="block text-slate-500 text-sm">{text}</span>
-                </span>
-                <FiArrowRight className="text-teal-600 mt-1 shrink-0" aria-hidden="true" />
-              </Link>
+              <CalculatorCard key={path} path={path} icon={icon} title={title} text={text} />
             ))}
           </div>
         </section>
