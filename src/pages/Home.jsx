@@ -66,7 +66,7 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-16">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-16">
       
       {/* Notifications Batch */}
       <div className="absolute top-20 left-0 right-0 z-20 space-y-2 pointer-events-none">

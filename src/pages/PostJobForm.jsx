@@ -1,8 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { db, auth } from '../firebase';
+import React, { useState } from 'react';
+import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { ADMIN_EMAIL } from '../config/admin';
-import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiBriefcase, FiMapPin, FiClock, FiDollarSign, FiPlusCircle, FiCheckCircle, FiLink } from 'react-icons/fi';
 
@@ -25,15 +23,6 @@ const PostJobForm = () => {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const user = auth.currentUser;
-    if (!user || user.email !== ADMIN_EMAIL) {
-      alert("Access Denied: Admins Only");
-      navigate('/');
-    }
-  }, []);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -41,7 +30,7 @@ const PostJobForm = () => {
       ...prev,
       [name]: type === 'checkbox' ? checked : 
               (name === 'minSalary' || name === 'maxSalary' || name === 'openings') ? 
-              Number(value) : value
+              (value === '' ? '' : Number(value)) : value
     }));
   };
 
@@ -90,7 +79,7 @@ const PostJobForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
       <div className="max-w-4xl mx-auto relative z-10">
         <header className="text-center mb-12">
            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>

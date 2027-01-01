@@ -8,10 +8,15 @@ import {
   Facebook, 
   Twitter, 
   Instagram, 
-  Linkedin,
   X,
   Clock
 } from 'lucide-react';
+
+const SOCIALS = [
+  { name: 'Facebook', icon: <Facebook className="w-4 h-4" />, url: 'https://www.facebook.com/profile.php?id=61578598741738' },
+  { name: 'X (Twitter)', icon: <Twitter className="w-4 h-4" />, url: 'https://x.com/GroupNiyat95176' },
+  { name: 'Instagram', icon: <Instagram className="w-4 h-4" />, url: 'https://www.instagram.com/niyatigroup1/?hl=en' },
+];
 
 const ContactForm = () => {
   const [qrOpen, setQrOpen] = useState(false);
@@ -162,7 +167,7 @@ const ContactForm = () => {
               <div className="text-sm">
                  <p className="font-bold">Address</p>
                  <p className="text-teal-50/70">Rajni Niwas, 616, Ganesh Nagar,<br />Bareilly, Uttar Pradesh 243001</p>
-                 <a href="#" className="text-teal-400 text-xs font-bold hover:underline mt-1 inline-block">View on Maps</a>
+                 <a href="https://www.google.com/maps/search/?api=1&query=Niyati+Tax+%26+Financial+Services+Bareilly" target="_blank" rel="noopener noreferrer" className="text-teal-300 text-xs font-bold hover:underline mt-1 inline-block">View on Maps</a>
               </div>
             </div>
 
@@ -200,14 +205,17 @@ const ContactForm = () => {
 
           {/* Social Icons */}
           <div className="flex gap-4">
-            {[Facebook, Twitter, Instagram, Linkedin].map((Icon, i) => (
+            {SOCIALS.map(({ name, icon, url }) => (
               <motion.a 
-                key={i} 
-                href="#" 
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
                 whileHover={{ y: -3, backgroundColor: 'rgba(255,255,255,0.2)' }}
                 className="w-10 h-10 bg-white/5 rounded-xl border border-white/10 flex items-center justify-center transition-colors"
               >
-                <Icon className="w-4 h-4" />
+                {icon}
               </motion.a>
             ))}
           </div>

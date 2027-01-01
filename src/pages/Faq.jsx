@@ -29,7 +29,7 @@ const Faq = () => {
   ];
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20">
       
       <div className="relative z-10 container mx-auto px-4 md:px-6">
         {/* Header */}
@@ -87,7 +87,7 @@ const Faq = () => {
                 
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
                   <Link to="/contact">
-                    <motion.button whileHover={{ scale: 1.05, bg: '#ffffff', color: '#0d9488' }} whileTap={{ scale: 0.95 }} className="px-10 py-4 bg-white text-teal-700 rounded-xl font-bold shadow-2xl transition-all">
+                    <motion.button whileHover={{ scale: 1.05, bg: '#ffffff', color: 'var(--color-teal-600)' }} whileTap={{ scale: 0.95 }} className="px-10 py-4 bg-white text-teal-700 rounded-xl font-bold shadow-2xl transition-all">
                       Contact Support
                     </motion.button>
                   </Link>

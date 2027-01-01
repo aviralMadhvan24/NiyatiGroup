@@ -1,10 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiBriefcase, FiDollarSign, FiFileText, FiUsers, FiSettings, FiArrowRight } from 'react-icons/fi';
+import { FiBriefcase, FiDollarSign, FiFileText, FiUsers, FiSettings, FiArrowRight, FiPieChart } from 'react-icons/fi';
 
 const AdminPage = () => {
   const adminModules = [
+    {
+      title: 'Calculator Users',
+      description: 'See who used the tax, investment, insurance and EMI calculators',
+      path: '/admin/calculatorleads',
+      icon: <FiPieChart />,
+      color: 'bg-teal-50 text-teal-600 border-teal-100'
+    },
     {
       title: 'Job Postings',
       description: 'Create and manage recruitment opportunities',
@@ -43,7 +50,7 @@ const AdminPage = () => {
   ];
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <header className="mb-12">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>

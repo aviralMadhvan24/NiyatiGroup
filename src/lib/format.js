@@ -1,0 +1,4 @@
+export const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+export const num = (v) => Math.max(0, parseFloat(v) || 0);
+export const PHONE_PATTERN = '(\\+?91[ \\-]?|0)?[6-9][0-9]{4}[ \\-]?[0-9]{5}';
+export const isPhone = (v) => new RegExp(`^${PHONE_PATTERN}$`).test(v.trim());

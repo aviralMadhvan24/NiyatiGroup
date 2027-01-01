@@ -14,7 +14,7 @@ const ServiceCard = ({ service, index }) => {
       whileHover={{ 
         y: -8,
         backgroundColor: "rgba(17, 24, 39, 1)", // gray-900
-        boxShadow: "0 25px 50px -12px rgba(20, 184, 166, 0.25)"
+        boxShadow: "0 25px 50px -12px color-mix(in srgb, var(--color-teal-600) 25%, transparent)"
       }}
       className="bg-gray-800 rounded-2xl overflow-hidden shadow-xl border border-gray-700 hover:border-gray-600 transition-all duration-300 relative"
     >
@@ -25,8 +25,8 @@ const ServiceCard = ({ service, index }) => {
           className="bg-gray-700 p-4 rounded-2xl w-16 h-16 flex items-center justify-center mb-6 border border-gray-600"
           whileHover={{ 
               rotate: 5,
-              backgroundColor: 'rgba(20, 184, 166, 0.08)',
-              borderColor: 'rgba(20, 184, 166, 0.3)'
+              backgroundColor: 'color-mix(in srgb, var(--color-teal-600) 8%, transparent)',
+              borderColor: 'color-mix(in srgb, var(--color-teal-600) 30%, transparent)'
             }}
           transition={{ duration: 0.3 }}
         >

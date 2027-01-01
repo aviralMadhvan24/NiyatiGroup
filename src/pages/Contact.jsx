@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 const Contact = () => {
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-32 pb-20 overflow-hidden">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-32 pb-20 overflow-hidden">
       
       {/* Content Section */}
       <div className="container mx-auto px-4 md:px-6 relative z-10">

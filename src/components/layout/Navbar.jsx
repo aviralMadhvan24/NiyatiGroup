@@ -2,14 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FiHome, FiUser, FiServer, FiHelpCircle, FiPhone, FiLogOut,
-  FiChevronDown, FiChevronUp, FiMenu, FiX 
+  FiChevronDown, FiChevronUp, FiMenu, FiX, FiPieChart
 } from 'react-icons/fi';
 import { useNavigate, NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { signInWithPopup } from 'firebase/auth';
-import { auth, provider } from '../../firebase';
-
-const ADMIN_EMAIL = 'niyatigroup1@gmail.com';
+import { ADMIN_EMAIL } from '../../config/admin';
 
 const Navbar = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -18,9 +15,9 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null); // name of the open dropdown
   const [showLogoutModal, setShowLogoutModal] = useState(false);
-  const dropdownRef = useRef(null);
+  const navRef = useRef(null);
 
   const isAdmin = user && user.email === ADMIN_EMAIL;
 
@@ -36,8 +33,8 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setServicesOpen(false);
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setOpenMenu(null);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -46,11 +43,13 @@ const Navbar = () => {
 
   const handleLogout = async () => {
     setShowLogoutModal(false);
+    setIsMenuOpen(false);
     await logout();
     navigate('/login');
   };
 
-  const handleNavigation = (to, isSubLink = false) => {
+  const handleNavigation = (to) => {
+    setOpenMenu(null);
     if (!protectedRoutes.includes(to)) {
       setIsMenuOpen(false);
       return true;
@@ -78,21 +77,34 @@ const Navbar = () => {
         { name: 'Job Recruitment', path: '/recruitment' },
       ]
     },
+    {
+      name: 'Calculators',
+      path: '/calculators',
+      icon: <FiPieChart />,
+      subLinks: [
+        { name: 'Income Tax', path: '/calculator' },
+        { name: 'Investment', path: '/investment-calculator' },
+        { name: 'Health Insurance', path: '/health-insurance-calculator' },
+        { name: 'Loan EMI', path: '/loans/calculate' },
+      ]
+    },
     { name: 'FAQ', path: '/faq', icon: <FiHelpCircle /> },
     { name: 'Contact', path: '/contact', icon: <FiPhone /> },
   ];
 
-  const handleServicesClick = (e, path) => {
+  const toggleMenu = (name) => setOpenMenu((current) => (current === name ? null : name));
+
+  const handleMenuClick = (e, { name, path }) => {
     e.preventDefault();
     if (handleNavigation(path)) {
       navigate(path);
     }
-    setServicesOpen(!servicesOpen);
+    toggleMenu(name);
   };
 
   return (
     <>
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${
+      <nav ref={navRef} className={`fixed w-full z-50 transition-all duration-300 ${
         scrolled 
           ? 'bg-white/95 backdrop-blur-md shadow-lg shadow-teal-900/5 py-2' 
           : 'bg-white/80 backdrop-blur-sm py-4'
@@ -119,12 +131,12 @@ const Navbar = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-1">
               {navLinks.map((link) => (
-                <div key={link.name} className="relative" ref={link.subLinks ? dropdownRef : null}>
+                <div key={link.name} className="relative">
                   {link.subLinks ? (
                     <>
                       <NavLink
                         to={link.path}
-                        onClick={(e) => handleServicesClick(e, link.path)}
+                        onClick={(e) => handleMenuClick(e, link)}
                         className={({ isActive }) => 
                           `flex items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
                             isActive 
@@ -135,9 +147,9 @@ const Navbar = () => {
                       >
                         {link.icon}
                         <span className="ml-2">{link.name}</span>
-                        {servicesOpen ? <FiChevronUp className="ml-1" /> : <FiChevronDown className="ml-1" />}
+                        {openMenu === link.name ? <FiChevronUp className="ml-1" /> : <FiChevronDown className="ml-1" />}
                       </NavLink>
-                      {servicesOpen && (
+                      {openMenu === link.name && (
                         <div className="absolute left-0 mt-2 w-52 rounded-xl shadow-xl bg-white border border-teal-100 z-50 overflow-hidden">
                           <div className="py-1">
                             {link.subLinks.map((subLink) => (
@@ -145,7 +157,7 @@ const Navbar = () => {
                                 key={subLink.name}
                                 to={subLink.path}
                                 onClick={(e) => {
-                                  if (!handleNavigation(subLink.path, true)) {
+                                  if (!handleNavigation(subLink.path)) {
                                     e.preventDefault();
                                   }
                                 }}
@@ -232,6 +244,8 @@ const Navbar = () => {
 
             {/* Mobile Menu Button */}
             <button
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
               className="lg:hidden p-2 rounded-lg text-slate-900 hover:text-teal-700 hover:bg-teal-50 transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
@@ -260,15 +274,14 @@ const Navbar = () => {
 
                 <div className="space-y-1">
                   {navLinks.map((link) => (
-                    <div key={link.name} className="relative" ref={link.subLinks ? dropdownRef : null}>
+                    <div key={link.name} className="relative">
                       {link.subLinks ? (
                         <>
                           <div className="flex items-center">
                             <NavLink
                               to={link.path}
-                              onClick={() => {
-                                setServicesOpen(!servicesOpen);
-                                handleNavigation(link.path);
+                              onClick={(e) => {
+                                if (!handleNavigation(link.path)) e.preventDefault();
                               }}
                               className={({ isActive }) => 
                                 `px-3 py-2.5 text-sm font-medium flex items-center rounded-lg ${
@@ -282,23 +295,24 @@ const Navbar = () => {
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
-                                setServicesOpen(!servicesOpen);
+                                toggleMenu(link.name);
                               }}
-                              className="p-1 text-slate-400 hover:text-teal-600 focus:outline-none ml-auto"
+                              aria-label={`Show ${link.name} links`}
+                              aria-expanded={openMenu === link.name}
+                              className="p-3 text-slate-700 hover:text-teal-600 ml-auto"
                             >
-                              {servicesOpen ? <FiChevronUp className="w-4 h-4" /> : <FiChevronDown className="w-4 h-4" />}
+                              {openMenu === link.name ? <FiChevronUp className="w-4 h-4" /> : <FiChevronDown className="w-4 h-4" />}
                             </button>
                           </div>
-                          {servicesOpen && (
+                          {openMenu === link.name && (
                             <div className="ml-4 mt-1 mb-2 rounded-lg bg-teal-50/50 border border-teal-100">
                               <div className="py-1">
                                 {link.subLinks.map((subLink) => (
                                   <NavLink
                                     key={subLink.name}
                                     to={subLink.path}
-                                    onClick={() => {
-                                      setServicesOpen(false);
-                                      handleNavigation(subLink.path, true);
+                                    onClick={(e) => {
+                                      if (!handleNavigation(subLink.path)) e.preventDefault();
                                     }}
                                     className="block px-4 py-2 text-sm text-slate-900 hover:bg-teal-100 hover:text-teal-700 rounded-md"
                                   >
@@ -312,7 +326,9 @@ const Navbar = () => {
                       ) : (
                         <NavLink
                           to={link.path}
-                          onClick={() => handleNavigation(link.path)}
+                          onClick={(e) => {
+                            if (!handleNavigation(link.path)) e.preventDefault();
+                          }}
                           className={({ isActive }) => 
                             `px-3 py-2.5 text-sm font-medium flex items-center rounded-lg ${
                               isActive ? 'text-teal-700 bg-teal-50' : 'text-slate-900 hover:text-teal-700'

@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { db, auth } from '../firebase';
+import { db } from '../firebase';
 import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiBriefcase, FiFileText, FiTrash2, FiClock, FiExternalLink, FiLinkedin, FiCreditCard } from 'react-icons/fi';
 
-const ADMIN_EMAIL = "niyatigroup1@gmail.com";
 
 const AdminApplications = () => {
   const [applications, setApplications] = useState([]);
@@ -13,12 +12,6 @@ const AdminApplications = () => {
   useEffect(() => {
     const fetchApplications = async () => {
       try {
-        const user = auth.currentUser;
-        if (!user || user.email !== ADMIN_EMAIL) {
-          alert("Access denied");
-          return;
-        }
-
         const snapshot = await getDocs(collection(db, "jobApplications"));
         const data = snapshot.docs.map(doc => ({
           id: doc.id,
@@ -50,14 +43,14 @@ const AdminApplications = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen niyati-bg-pattern bg-[#e8f4f8] flex justify-center items-center">
+      <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] flex justify-center items-center">
         <div className="animate-spin rounded-full h-12 w-12 border-4 border-teal-500 border-t-transparent"></div>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
       <div className="container mx-auto max-w-5xl relative z-10">
         <header className="mb-12">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
@@ -80,7 +73,7 @@ const AdminApplications = () => {
                 <h3 className="text-xl font-bold text-slate-800">No active applications</h3>
               </motion.div>
             ) : (
-              applications.map((app, idx) => (
+              applications.map((app) => (
                 <motion.div
                   key={app.id}
                   layout
@@ -95,11 +88,23 @@ const AdminApplications = () => {
                            <div>
                               <p className="text-[10px] font-black text-teal-600 uppercase tracking-widest mb-1 italic">Role Applied For</p>
                               <h2 className="text-2xl font-black text-slate-800">{app.jobTitle || "Featured Position"}</h2>
+                              <p className="mt-3 font-bold text-slate-800">{app.name || "Name not collected"}</p>
+                              <p className="text-sm text-slate-500 break-all">
+                                {app.phone && <a href={`tel:${app.phone}`} className="underline">{app.phone}</a>}
+                                {app.phone && app.email && " · "}
+                                {app.email && <a href={`mailto:${app.email}`} className="underline">{app.email}</a>}
+                              </p>
                            </div>
                            <div className="bg-teal-50 px-4 py-2 rounded-2xl border border-teal-100 hidden sm:block">
                               <FiBriefcase className="text-teal-600" />
                            </div>
                         </div>
+
+                        <p className="text-sm text-slate-500">
+                          {app.feeTerms
+                            ? `Agreed: ₹${app.feeTerms.registrationFee} now, then ${app.feeTerms.firstSalaryPercent}% of first salary less the ₹${app.feeTerms.registrationFee}`
+                            : 'Applied before the first-salary terms were added'}
+                        </p>
 
                         <div className="flex flex-wrap gap-4 pt-4">
                            {app.cvUrl && (

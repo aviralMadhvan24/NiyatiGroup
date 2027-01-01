@@ -3,16 +3,24 @@ import { db, auth } from '../firebase';
 import { collection, getDocs, query, orderBy, doc, deleteDoc, updateDoc } from 'firebase/firestore';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { ADMIN_EMAIL } from '../config/admin';
+import { FIRST_SALARY_PERCENT, REGISTRATION_FEE } from '../config/placementFee';
+
+// A job stays open until the end of its last date, not the morning of it.
+const endOfDay = (date) => {
+  const d = new Date(date);
+  d.setHours(23, 59, 59, 999);
+  return d;
+};
 import { FiBriefcase, FiMapPin, FiClock, FiCalendar, FiDollarSign, FiTrash2, FiEdit3, FiArrowRight } from 'react-icons/fi';
 
 const JobBoard = () => {
   const [jobs, setJobs] = useState([]);
+  const [loadState, setLoadState] = useState('loading');
   const [currentUser, setCurrentUser] = useState(null);
   const [editingDateJobId, setEditingDateJobId] = useState(null);
   const [newDate, setNewDate] = useState("");
   const navigate = useNavigate();
-  
-  const ADMIN_EMAIL = "niyatigroup1@gmail.com";
 
   useEffect(() => {
     const fetchJobs = async () => {
@@ -20,7 +28,7 @@ const JobBoard = () => {
       const querySnapshot = await getDocs(q);
       const jobData = querySnapshot.docs.map(docSnap => {
         const data = docSnap.data();
-        const lastDate = data.lastDate?.toDate();
+        const lastDate = data.lastDate && endOfDay(data.lastDate.toDate());
         const now = new Date();
         return {
           id: docSnap.id,
@@ -42,13 +50,18 @@ const JobBoard = () => {
         };
       });
       setJobs(jobData);
+      setLoadState('ready');
     };
 
     const unsubscribe = auth.onAuthStateChanged(user => {
       setCurrentUser(user);
     });
 
-    fetchJobs();
+    fetchJobs()
+      .catch((error) => {
+        console.error('Error loading jobs:', error);
+        setLoadState('error');
+      });
     return () => unsubscribe();
   }, []);
 
@@ -71,12 +84,12 @@ const JobBoard = () => {
     }
     try {
       await updateDoc(doc(db, 'jobPosts', jobId), {
-        lastDate: new Date(newDate)
+        lastDate: endOfDay(newDate)
       });
       alert("Last date updated successfully!");
       setJobs(prevJobs =>
         prevJobs.map(job =>
-          job.id === jobId ? { ...job, lastDate: new Date(newDate), status: 'active' } : job
+          job.id === jobId ? { ...job, lastDate: endOfDay(newDate), status: 'active' } : job
         )
       );
       setEditingDateJobId(null);
@@ -101,7 +114,7 @@ const JobBoard = () => {
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] py-24 px-4 sm:px-6">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] py-24 px-4 sm:px-6">
       
       <div className="relative z-10 max-w-5xl mx-auto">
         <header className="text-center mb-16">
@@ -119,6 +132,10 @@ const JobBoard = () => {
               <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">
                 Explore current job openings across our partner network. We help you find the right fit for your skills and career aspirations.
               </p>
+              <p className="mt-6 text-sm text-slate-700 max-w-xl mx-auto bg-amber-50 border border-amber-200 rounded-2xl px-5 py-3">
+                <strong>Fee to apply: ₹{REGISTRATION_FEE}.</strong> If you get the job, {FIRST_SALARY_PERCENT}% of your
+                first salary is also due, less the ₹{REGISTRATION_FEE} already paid.
+              </p>
            </motion.div>
         </header>
 
@@ -131,8 +148,12 @@ const JobBoard = () => {
             <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mb-6 mx-auto shadow-xl shadow-teal-900/5">
                <FiBriefcase className="text-3xl text-teal-300" />
             </div>
-            <p className="text-xl text-slate-400 font-bold">No active job openings at the moment.</p>
-            <p className="text-slate-400 text-sm mt-2">Check back later or submit your CV for future opportunities.</p>
+            <p className="text-xl text-slate-500 font-bold">
+              {{ loading: 'Loading jobs...', error: 'Could not load the jobs.', ready: 'No active job openings at the moment.' }[loadState]}
+            </p>
+            <p className="text-slate-500 text-sm mt-2">
+              {{ loading: '', error: 'Please check your internet and refresh the page.', ready: 'Check back later or submit your CV for future opportunities.' }[loadState]}
+            </p>
           </motion.div>
         ) : (
           <div className="grid gap-8">
@@ -276,21 +297,21 @@ const JobBoard = () => {
                 </div>
               </motion.div>
             ))}
-            
-            {/* Generic Apply Section - Now in a card */}
-            <div className="mt-12 text-center p-12 bg-white/50 rounded-[3rem] border border-teal-50">
-              <p className="text-slate-500 mb-6 text-lg font-bold">
-                Don’t see a suitable role right now?
-              </p>
-              <Link 
-                to="/genericapply" 
-                className="inline-block px-10 py-4 bg-slate-900 text-white rounded-2xl font-bold shadow-xl shadow-slate-900/10 transition-all hover:bg-slate-800"
-              >
-                Submit Your Resume for Future Roles
-              </Link>
-            </div>
           </div>
         )}
+
+        {/* Generic Apply Section - Now in a card */}
+        <div className="mt-12 text-center p-12 bg-white/50 rounded-[3rem] border border-teal-50">
+          <p className="text-slate-500 mb-6 text-lg font-bold">
+            Don’t see a suitable role right now?
+          </p>
+          <Link 
+            to="/genericapply" 
+            className="inline-block px-10 py-4 bg-slate-900 text-white rounded-2xl font-bold shadow-xl shadow-slate-900/10 transition-all hover:bg-slate-800"
+          >
+            Submit Your Resume for Future Roles
+          </Link>
+        </div>
       </div>
     </div>
   );

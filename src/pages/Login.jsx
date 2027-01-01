@@ -19,7 +19,7 @@ const Login = () => {
       setError('');
       setLoading(true);
       await googleLogin();
-      navigate(from, { replace: true });
+      navigate(from, { replace: true, state: from.state });
     } catch (err) {
       setError('Connection failed. Please check your internet and try again.');
       console.error(err);
@@ -29,7 +29,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen niyati-bg-pattern bg-[#e8f4f8] flex items-center justify-center px-4 pt-16">
+    <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] flex items-center justify-center px-4 pt-16">
       
       {/* Dynamic Background Blobs */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">

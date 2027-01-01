@@ -6,7 +6,7 @@ import { FiCheckCircle } from 'react-icons/fi';
 
 const About = () => {
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-16">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-16">
       
       <div className="relative z-10">
         {/* Header Section */}
@@ -140,7 +140,7 @@ const About = () => {
                 </Link>
                 <Link to="/recruitment">
                   <motion.button
-                    whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: '#0d9488' }}
+                    whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: 'var(--color-teal-600)' }}
                     whileTap={{ scale: 0.95 }}
                     className="px-10 py-4 bg-white text-teal-600 rounded-xl font-bold shadow-2xl transition-all"
                   >

@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { db, auth } from '../firebase';
+import { db } from '../firebase';
 import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMail, FiPhone, FiMapPin, FiBriefcase, FiFileText, FiTrash2, FiClock, FiExternalLink, FiCreditCard ,FiUsers} from 'react-icons/fi';
 
-const ADMIN_EMAIL = "niyatigroup1@gmail.com";
 
 const AdminGenericApplications = () => {
   const [applications, setApplications] = useState([]);
@@ -13,12 +12,6 @@ const AdminGenericApplications = () => {
   useEffect(() => {
     const fetchApplications = async () => {
       try {
-        const user = auth.currentUser;
-        if (!user || user.email !== ADMIN_EMAIL) {
-          alert("Access denied");
-          return;
-        }
-
         const snapshot = await getDocs(collection(db, "genericjobApplications"));
         const data = snapshot.docs.map(doc => ({
           id: doc.id,
@@ -42,6 +35,7 @@ const AdminGenericApplications = () => {
         await deleteDoc(doc(db, "genericjobApplications", id));
         setApplications(prev => prev.filter(app => app.id !== id));
       } catch (error) {
+        console.error('Failed to delete application:', error);
         alert("Failed to delete application.");
       }
     }
@@ -49,14 +43,14 @@ const AdminGenericApplications = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen niyati-bg-pattern bg-[#e8f4f8] flex justify-center items-center">
+      <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] flex justify-center items-center">
         <div className="animate-spin rounded-full h-12 w-12 border-4 border-teal-500 border-t-transparent"></div>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
       <div className="container mx-auto max-w-5xl relative z-10">
         <header className="mb-12">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
@@ -79,7 +73,7 @@ const AdminGenericApplications = () => {
                 <h3 className="text-xl font-bold text-slate-800">No Applications Yet</h3>
               </motion.div>
             ) : (
-              applications.map((app, idx) => (
+              applications.map((app) => (
                 <motion.div
                   key={app.id}
                   layout
@@ -112,6 +106,12 @@ const AdminGenericApplications = () => {
                               <p className="text-sm font-bold text-slate-800">{app.createdAt?.split(',')[0]}</p>
                            </div>
                         </div>
+
+                        <p className="text-sm text-slate-500">
+                          {app.feeTerms
+                            ? `Agreed: ₹${app.feeTerms.registrationFee} now, then ${app.feeTerms.firstSalaryPercent}% of first salary less the ₹${app.feeTerms.registrationFee}`
+                            : 'Applied before the first-salary terms were added'}
+                        </p>
 
                         <div className="flex flex-wrap gap-4 pt-4">
                            {app.cvUrl && (

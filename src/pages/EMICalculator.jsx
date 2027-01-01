@@ -2,6 +2,11 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiDollarSign, FiCalendar, FiTrendingUp, FiRefreshCw, FiArrowRight } from 'react-icons/fi';
 import { LuCalculator } from 'react-icons/lu';
+import { useAuth } from '../context/AuthContext';
+import { saveLead } from '../lib/leads';
+import { isPhone } from '../lib/format';
+
+const LOAN_NAMES = { personal: 'Personal', business: 'Business', home: 'Home', lap: 'Against property' };
 
 const RATE_LIMITS = {
   personal:    { min: 8,  max: 30 },
@@ -17,19 +22,22 @@ const EMICalculator = () => {
   const [tenure, setTenure] = useState('');
   const [emiResult, setEmiResult] = useState(null);
   const [showAmortization, setShowAmortization] = useState(false);
-  const [name, setName] = useState('');
+  const { user } = useAuth();
+  const [name, setName] = useState(user?.displayName || '');
   const [phone, setPhone] = useState('');
-  const [submitted, setSubmitted] = useState(false);
 
   const { min, max } = RATE_LIMITS[loanType];
   const rate = parseFloat(interestRate);
   const rateValid = rate >= min && rate <= max;
 
+  const years = parseFloat(tenure);
+  const canCalculate = rateValid && parseFloat(principal) > 0 && years >= 0.25 && years <= 40 && name.trim() && isPhone(phone);
+
   const calculateEMI = () => {
-    if (!rateValid || !principal || !tenure) return;
+    if (!canCalculate) return;
     const p = parseFloat(principal);
     const r = rate / 12 / 100;
-    const n = parseFloat(tenure) * 12;
+    const n = Math.round(parseFloat(tenure) * 12);
 
     const emi = p * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
     const totalPayment = emi * n;
@@ -50,36 +58,13 @@ const EMICalculator = () => {
       });
     }
 
-    const result = { emi, totalPayment, totalInterest, amortization };
+    const result = { principal: p, emi, totalPayment, totalInterest, amortization };
     setEmiResult(result);
     
-    if (!submitted && name && phone) {
-      submitFormData(result);
-    }
-  };
-
-  const submitFormData = async (result) => {
-    const formData = new FormData();
-    formData.append('name', name);
-    formData.append('phone', phone);
-    formData.append('loan_type', loanType);
-    formData.append('loan_amount', principal);
-    formData.append('interest_rate', interestRate);
-    formData.append('tenure', tenure);
-    formData.append('emi', result.emi.toFixed(2));
-    formData.append('total_interest', result.totalInterest.toFixed(2));
-    formData.append('total_payment', result.totalPayment.toFixed(2));
-
-    try {
-      await fetch('https://formspree.io/f/meozelgj', {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      });
-      setSubmitted(true);
-    } catch (error) {
-      console.error('Error submitting form:', error);
-    }
+    saveLead({
+      calculator: 'Loan EMI Calculator', name, phone, email: user?.email,
+      details: { loanType: LOAN_NAMES[loanType], amount: p, rate, years, emi: Math.round(emi) },
+    });
   };
 
   const resetCalculator = () => {
@@ -88,13 +73,12 @@ const EMICalculator = () => {
     setTenure('');
     setEmiResult(null);
     setShowAmortization(false);
-    setSubmitted(false);
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-4 pb-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <section className="pt-20 pb-12 text-center">
+        <section className="pt-12 pb-12 text-center">
            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto">
               <motion.div className="inline-flex items-center px-4 py-2 mb-6 font-bold rounded-full text-teal-700 bg-teal-50 border border-teal-100 shadow-sm">
                 <LuCalculator className="mr-2" />
@@ -134,8 +118,9 @@ const EMICalculator = () => {
                          value={phone} 
                          onChange={e => setPhone(e.target.value)} 
                          className="w-full px-4 py-3 bg-white border border-slate-100 rounded-xl focus:ring-2 focus:ring-teal-500 font-medium" 
-                         placeholder="999-707-0599" 
+                         placeholder="98765 43210" 
                        />
+                       {phone && !isPhone(phone) && <p className="text-xs text-red-600 mt-1">Enter a 10-digit mobile number</p>}
                     </div>
                  </div>
 
@@ -197,7 +182,7 @@ const EMICalculator = () => {
               <div className="mt-10 flex gap-4">
                  <motion.button 
                    onClick={calculateEMI}
-                   disabled={!principal || !interestRate || !tenure || !rateValid || !name || !phone}
+                   disabled={!canCalculate}
                    whileHover={{ scale: 1.02 }}
                    whileTap={{ scale: 0.98 }}
                    className="flex-1 py-4 bg-teal-600 text-white rounded-2xl font-bold shadow-xl shadow-teal-900/10 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
@@ -253,7 +238,7 @@ const EMICalculator = () => {
                           <div className="bg-white/5 p-4 rounded-2xl border border-white/10">
                              <div className="flex justify-between items-center text-xs">
                                 <span className="text-teal-100 font-bold">Principal Amount</span>
-                                <span className="text-white font-black">₹{parseFloat(principal).toLocaleString('en-IN')}</span>
+                                <span className="text-white font-black">₹{emiResult.principal.toLocaleString('en-IN')}</span>
                              </div>
                           </div>
                        </div>
@@ -321,7 +306,7 @@ const EMICalculator = () => {
         <div className="max-w-4xl mx-auto mt-20 text-center">
            <div className="bg-white/50 p-6 rounded-3xl border border-teal-100 inline-block">
               <p className="text-xs text-slate-400 leading-relaxed max-w-2xl mx-auto font-medium italic">
-                <strong>Disclaimer:</strong> The EMI calculator is for illustrative purposes only. Actual interest rates, processing fees, and other charges may vary based on bank policies and individual credit profiles. By using this tool, you agree that our representatives may contact you.
+                <strong>Disclaimer:</strong> The EMI calculator is for illustrative purposes only. Actual interest rates, processing fees, and other charges may vary based on bank policies and individual credit profiles. Your name, number and the figures you enter are saved so our team can contact you about this.
               </p>
            </div>
         </div>

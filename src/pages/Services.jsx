@@ -5,7 +5,7 @@ import { FiDollarSign, FiUsers, FiTrendingUp, FiCheck, FiArrowRight, FiPhone } f
 
 const Services = () => {
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20">
       
       <div className="relative z-10">
         {/* Hero Section */}
@@ -81,7 +81,7 @@ const Services = () => {
               
               <Link to="/tax" className="relative z-10 block">
                 <motion.button
-                  whileHover={{ scale: 1.03, backgroundColor: '#ffffff', color: '#0d9488' }}
+                  whileHover={{ scale: 1.03, backgroundColor: '#ffffff', color: 'var(--color-teal-600)' }}
                   whileTap={{ scale: 0.98 }}
                   className="w-full px-6 py-4 bg-teal-500/20 hover:bg-white border border-white/30 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2"
                 >
@@ -122,7 +122,7 @@ const Services = () => {
               
               <Link to="/recruitment" className="relative z-10 block">
                 <motion.button
-                  whileHover={{ scale: 1.03, backgroundColor: '#ffffff', color: '#0d9488' }}
+                  whileHover={{ scale: 1.03, backgroundColor: '#ffffff', color: 'var(--color-teal-600)' }}
                   whileTap={{ scale: 0.98 }}
                   className="w-full px-6 py-4 bg-teal-500/20 hover:bg-white border border-white/30 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2"
                 >
@@ -163,7 +163,7 @@ const Services = () => {
               
               <Link to="/loans" className="relative z-10 block">
                 <motion.button
-                  whileHover={{ scale: 1.03, backgroundColor: '#ffffff', color: '#0d9488' }}
+                  whileHover={{ scale: 1.03, backgroundColor: '#ffffff', color: 'var(--color-teal-600)' }}
                   whileTap={{ scale: 0.98 }}
                   className="w-full px-6 py-4 bg-teal-500/20 hover:bg-white border border-white/30 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2"
                 >
@@ -241,7 +241,7 @@ const Services = () => {
               <div className="flex flex-col sm:flex-row justify-center gap-4">
                 <Link to="/contact">
                   <motion.button
-                    whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: '#0d9488' }}
+                    whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: 'var(--color-teal-600)' }}
                     whileTap={{ scale: 0.95 }}
                     className="px-10 py-4 bg-white text-teal-700 rounded-xl font-bold shadow-2xl transition-all"
                   >

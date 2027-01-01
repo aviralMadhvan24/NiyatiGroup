@@ -4,6 +4,10 @@ import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiBriefcase, FiUploadCloud, FiFileText, FiArrowRight, FiCreditCard, FiX } from "react-icons/fi";
+import { useAuth } from "../context/AuthContext";
+import PlacementTerms from "../components/ui/PlacementTerms";
+import { FIRST_SALARY_PERCENT, REGISTRATION_FEE, UPI_ID, UPI_LINK, feeTermsRecord } from "../config/placementFee";
+import { PHONE_PATTERN, inr } from "../lib/format";
 
 const CLOUDINARY_URL = "https://api.cloudinary.com/v1_1/djs7dznnh/auto/upload";
 const CLOUDINARY_PRESET = "niyatigroup";
@@ -14,6 +18,9 @@ const ApplyForm = () => {
 
   const { jobId = "", jobTitle = "" } = location.state || {};
 
+  const { user } = useAuth();
+  const [applicant, setApplicant] = useState({ name: user?.displayName || "", email: user?.email || "", phone: "" });
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [file, setFile] = useState(null);
   const [paymentFile, setPaymentFile] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -90,6 +97,8 @@ const ApplyForm = () => {
       if (!paymentUploadResp.secure_url) throw new Error("Payment screenshot upload failed");
 
       await addDoc(collection(db, "jobApplications"), {
+        ...applicant,
+        feeTerms: feeTermsRecord(),
         cvUrl: uploadResp.secure_url,
         paymentScreenshot: paymentUploadResp.secure_url,
         jobId,
@@ -114,7 +123,7 @@ const ApplyForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20 flex items-center justify-center px-4">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20 flex items-center justify-center px-4">
       
       <div className="w-full max-w-lg relative z-10">
         <header className="text-center mb-10">
@@ -134,6 +143,22 @@ const ApplyForm = () => {
           className="bg-white p-8 md:p-12 rounded-[3rem] shadow-2xl shadow-teal-900/10 border border-teal-50"
         >
           <form onSubmit={handleSubmit} className="space-y-8">
+            <div className="space-y-4">
+              {[
+                ["name", "Full name", "text", "name"],
+                ["email", "Email", "email", "email"],
+                ["phone", "Mobile number", "tel", "tel"],
+              ].map(([key, label, type, autoComplete]) => (
+                <label key={key} className="block">
+                  <span className="block text-slate-700 font-bold mb-2 text-sm">{label}</span>
+                  <input type={type} required autoComplete={autoComplete} disabled={submitting} value={applicant[key]}
+                    {...(type === "tel" && { pattern: PHONE_PATTERN, title: "10-digit Indian mobile number" })}
+                    onChange={(e) => setApplicant((prev) => ({ ...prev, [key]: e.target.value }))}
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500 font-medium" />
+                </label>
+              ))}
+            </div>
+
             <div className="p-8 border-2 border-dashed border-teal-100 rounded-[2rem] bg-teal-50/30 text-center relative group hover:bg-teal-50 transition-all">
               <input
                 id="cvFile"
@@ -171,6 +196,8 @@ const ApplyForm = () => {
               </div>
             )}
 
+            <PlacementTerms accepted={termsAccepted} onChange={setTermsAccepted} disabled={submitting} />
+
             {hasClickedPay && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
@@ -199,7 +226,7 @@ const ApplyForm = () => {
               whileTap={{ scale: 0.98 }}
               className="w-full py-4 bg-teal-600 text-white rounded-2xl font-bold shadow-xl shadow-teal-900/10 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              {hasClickedPay ? (submitting ? "Processing Application..." : "Submit Application") : "Proceed to Registration Fee (Rs. 500)"}
+              {hasClickedPay ? (submitting ? "Processing Application..." : "Submit Application") : `Pay registration fee (${inr(REGISTRATION_FEE)})`}
               <FiArrowRight />
             </motion.button>
             
@@ -226,7 +253,7 @@ const ApplyForm = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white p-8 rounded-[2.5rem] shadow-2xl w-full max-w-sm text-center relative"
+              className="bg-white p-8 rounded-[2.5rem] shadow-2xl w-full max-w-sm max-h-full overflow-y-auto text-center relative"
             >
               <button onClick={() => setShowPaymentModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-slate-800">
                 <FiX size={24} />
@@ -234,7 +261,7 @@ const ApplyForm = () => {
 
               <h3 className="text-xl font-bold text-slate-800 mb-6">Registration Fee</h3>
               <div className="bg-teal-50 p-6 rounded-2xl border border-teal-100 mb-6">
-                <p className="text-teal-600 font-black text-3xl font-poppins mb-1">Rs. 500</p>
+                <p className="text-teal-600 font-black text-3xl font-poppins mb-1">{inr(REGISTRATION_FEE)}</p>
                 <p className="text-[10px] text-teal-600/60 font-black uppercase tracking-[0.2em]">One-time Enrollment</p>
               </div>
 
@@ -244,8 +271,13 @@ const ApplyForm = () => {
                 <img src="/qrniyati.jpg" alt="UPI QR" className="w-48 h-48 mx-auto rounded-lg" />
               </div>
 
+              <p className="text-slate-700 text-sm mb-4">
+                After you join a job through us, {FIRST_SALARY_PERCENT}% of your first salary is due, less this {inr(REGISTRATION_FEE)}.
+              </p>
+              <p className="text-slate-800 text-sm font-bold mb-4 break-all">UPI ID: {UPI_ID}</p>
+
               <div className="space-y-3">
-                <a href="upi://pay?pa=nitishsaxena8-2@okhsfcbank&pn=NIYATI%20GROUP&am=500&cu=INR" className="flex items-center justify-center gap-2 w-full py-4 bg-teal-600 text-white rounded-2xl font-bold shadow-xl shadow-teal-900/10 transition-all hover:bg-teal-700">
+                <a href={UPI_LINK} className="flex items-center justify-center gap-2 w-full py-4 bg-teal-600 text-white rounded-2xl font-bold shadow-xl shadow-teal-900/10 transition-all hover:bg-teal-700">
                   <FiCreditCard />
                   Pay via UPI Phone App
                 </a>

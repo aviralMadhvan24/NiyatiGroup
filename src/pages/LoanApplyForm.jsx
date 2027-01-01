@@ -1,12 +1,15 @@
 import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { motion } from "framer-motion";
 import { FiDollarSign, FiArrowRight, FiShield, FiCheck } from "react-icons/fi";
 
 const LoanApplyForm = () => {
+  const location = useLocation();
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
-    offerTitle: '',
+    offerTitle: location.state?.offerTitle || '',
     name: '',
     email: '',
     phone: '',
@@ -28,6 +31,8 @@ const LoanApplyForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
 
     try {
       await addDoc(collection(db, "loanApplications"), {
@@ -51,12 +56,14 @@ const LoanApplyForm = () => {
       });
     } catch (error) {
       console.error("Error submitting application:", error);
-      alert("Submission failed.");
+      alert("Submission failed. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20 flex items-center justify-center px-4">
+    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20 flex items-center justify-center px-4">
       
       <div className="w-full max-w-4xl relative z-10">
         <header className="text-center mb-12">
@@ -109,11 +116,12 @@ const LoanApplyForm = () => {
 
                   <motion.button
                     type="submit"
+                    disabled={submitting}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full py-4 bg-teal-600 text-white rounded-2xl font-bold shadow-xl shadow-teal-900/10 transition-all flex items-center justify-center gap-2"
+                    className="w-full py-4 bg-teal-600 text-white rounded-2xl font-bold shadow-xl shadow-teal-900/10 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                   >
-                    Submit Application
+                    {submitting ? 'Submitting...' : 'Submit Application'}
                     <FiArrowRight />
                   </motion.button>
                 </form>
