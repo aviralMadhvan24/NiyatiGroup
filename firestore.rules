@@ -34,10 +34,16 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
     match /calculatorLeads/{id} {
-      allow create: if signedIn()
+      // Open to visitors who have not logged in, so the shape is checked strictly.
+      allow create: if request.resource.data.keys().hasOnly(['calculator', 'name', 'phone', 'email', 'details', 'createdAt'])
+        && request.resource.data.calculator is string && request.resource.data.calculator.size() <= 60
         && request.resource.data.name is string && request.resource.data.name.size() <= 200
-        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20;
-      allow read, update, delete: if isAdmin();
+        && request.resource.data.phone is string && request.resource.data.phone.matches('[0-9+ -]{10,16}')
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.details is map && request.resource.data.details.size() <= 12
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
     }
   }
 }

@@ -4,7 +4,11 @@ import { FiDollarSign, FiCalendar, FiTrendingUp, FiRefreshCw, FiArrowRight } fro
 import { LuCalculator } from 'react-icons/lu';
 import { useAuth } from '../context/AuthContext';
 import { saveLead } from '../lib/leads';
-import { isPhone } from '../lib/format';
+import { emiFor } from '../lib/loan';
+import { inr, isPhone } from '../lib/format';
+import { ResultActions } from '../components/calculators/CalculatorKit';
+
+const DISCLAIMER = 'For illustration only. Actual interest rates, processing fees and other charges depend on the bank and your credit profile.';
 
 const LOAN_NAMES = { personal: 'Personal', business: 'Business', home: 'Home', lap: 'Against property' };
 
@@ -39,7 +43,7 @@ const EMICalculator = () => {
     const r = rate / 12 / 100;
     const n = Math.round(parseFloat(tenure) * 12);
 
-    const emi = p * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    const emi = emiFor(p, rate, n);
     const totalPayment = emi * n;
     const totalInterest = totalPayment - p;
 
@@ -58,8 +62,19 @@ const EMICalculator = () => {
       });
     }
 
-    const result = { principal: p, emi, totalPayment, totalInterest, amortization };
-    setEmiResult(result);
+    const rows = [
+      ['Loan', LOAN_NAMES[loanType]], ['Loan amount', inr(p)], ['Interest rate', `${rate}%`], ['Period', `${n} months`],
+      ['Total interest', inr(totalInterest)], ['Total payment', inr(totalPayment)],
+    ];
+    const yearEnds = amortization.filter(({ month }) => month % 12 === 0 || month === n);
+    const report = {
+      calculator: 'Loan EMI Calculator', person: name.trim(), headlineLabel: 'Monthly EMI', headline: inr(emi), rows, notes: DISCLAIMER,
+      sections: [
+        { heading: 'Your loan', rows: [...rows, ['Monthly EMI', inr(emi), true]] },
+        { heading: 'Loan left to pay', rows: yearEnds.map(({ month, balance: left }) => [`After ${month} months`, inr(left)]) },
+      ],
+    };
+    setEmiResult({ principal: p, emi, totalPayment, totalInterest, amortization, report });
     
     saveLead({
       calculator: 'Loan EMI Calculator', name, phone, email: user?.email,
@@ -251,6 +266,7 @@ const EMICalculator = () => {
                        >
                          {showAmortization ? 'Hide Schedule' : 'View Full Schedule'}
                        </motion.button>
+                       <ResultActions report={emiResult.report} />
                        <p className="text-center text-[10px] text-teal-100/50 mt-4 italic font-bold">**TERMS AND CONDITIONS APPLIED**</p>
                     </div>
                  </div>

@@ -83,9 +83,13 @@ const Navbar = () => {
       icon: <FiPieChart />,
       subLinks: [
         { name: 'Income Tax', path: '/calculator' },
-        { name: 'Investment', path: '/investment-calculator' },
-        { name: 'Health Insurance', path: '/health-insurance-calculator' },
+        { name: 'GST', path: '/gst-calculator' },
+        { name: 'HRA', path: '/hra-calculator' },
+        { name: 'Loan Eligibility', path: '/loans/eligibility' },
         { name: 'Loan EMI', path: '/loans/calculate' },
+        { name: 'Investment', path: '/investment-calculator' },
+        { name: 'Goal Planner', path: '/goal-calculator' },
+        { name: 'Health Insurance', path: '/health-insurance-calculator' },
       ]
     },
     { name: 'FAQ', path: '/faq', icon: <FiHelpCircle /> },
@@ -258,7 +262,7 @@ const Navbar = () => {
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
-              className="lg:hidden bg-white border-t border-teal-100 shadow-xl overflow-hidden"
+              className="lg:hidden bg-white border-t border-teal-100 shadow-xl overflow-x-hidden overflow-y-auto max-h-[calc(100dvh-3.5rem)]"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}

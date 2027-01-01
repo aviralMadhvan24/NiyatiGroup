@@ -23,3 +23,12 @@ export const lumpsum = ({ amount, rate, years, compoundsPerYear = 1 }) => {
   const yearly = Array.from({ length: years }, (_, i) => ({ year: i + 1, invested: amount, value: at(i + 1) }));
   return { invested: amount, value: at(years), gain: at(years) - amount, yearly };
 };
+
+// Monthly SIP needed to reach a target. `inflation` raises the target to its future cost.
+export const goalPlan = ({ target, years, rate, saved = 0, inflation = 0 }) => {
+  const futureCost = target * Math.pow(1 + inflation / 100, years);
+  const savedGrows = lumpsum({ amount: saved, rate, years }).value;
+  const gap = Math.max(0, futureCost - savedGrows);
+  const monthly = gap / sip({ monthly: 1, rate, years }).value;
+  return { futureCost, savedGrows, gap, monthly, oneTime: gap / Math.pow(1 + rate / 100, years) };
+};

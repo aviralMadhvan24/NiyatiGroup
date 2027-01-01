@@ -7,12 +7,14 @@ const TYPES = [['salaried', 'Salaried'], ['business', 'Business'], ['firm', 'Fir
 const BLANK = {
   salary: '', other: '', digital: '', cash: '', receipts: '', expenses: '',
   hra: '', c80: '', d80: '', homeLoan: '', nps: '',
+  equityShort: '', equityLong: '', otherLong: '',
 };
 
 const taxRows = (t) => [
   ['Taxable income', inr(t.taxableIncome)],
-  ['Tax before rebate', inr(t.baseTax)],
+  [t.capitalGainsTax ? 'Tax at slab rates' : 'Tax before rebate', inr(t.baseTax)],
   ...(t.rebate ? [['Rebate', `- ${inr(t.rebate)}`]] : []),
+  ...(t.capitalGainsTax ? [['Tax on capital gains', inr(t.capitalGainsTax)]] : []),
   ...(t.surcharge ? [['Surcharge', inr(t.surcharge)]] : []),
   ['Health and education cess (4%)', inr(t.cess)],
   ['Total tax', inr(t.total), true],
@@ -84,8 +86,11 @@ const TaxCalculator = () => {
     incomeRows.push(['Other income', inr(num(v.other))]);
 
     const deductions = Object.fromEntries(['hra', 'c80', 'd80', 'homeLoan', 'nps'].map((k) => [k, num(v[k])]));
+    const gains = Object.fromEntries(['equityShort', 'equityLong', 'otherLong'].map((k) => [k, num(v[k])]));
+    const totalGains = gains.equityShort + gains.equityLong + gains.otherLong;
+    if (totalGains) incomeRows.push(['Capital gains', inr(totalGains)]);
     const r = compareRegimes({
-      salary: type === 'salaried' ? num(v.salary) : 0, business, other: num(v.other), ageGroup, deductions,
+      salary: type === 'salaried' ? num(v.salary) : 0, business, other: num(v.other), ageGroup, deductions, gains,
     });
     const best = r[r.better];
     const names = { new: 'New regime', old: 'Old regime' };
@@ -104,7 +109,7 @@ const TaxCalculator = () => {
         ...['new', 'old'].map((k) => ({ heading: names[k], rows: [['Deductions', inr(r[k].deductions)], ...taxRows(r[k])] })),
       ],
       note: r.saving ? `The ${names[r.better].toLowerCase()} is cheaper by ${inr(r.saving)}.` : 'Both regimes give the same tax.',
-      details: { type: typeName, income: r.gross, betterRegime: names[r.better], tax: best.total },
+      details: { type: typeName, income: r.gross, ...(totalGains && { gains: totalGains }), betterRegime: names[r.better], tax: best.total },
     };
   };
 
@@ -113,7 +118,7 @@ const TaxCalculator = () => {
       name="Income Tax Calculator"
       title="Income tax calculator"
       intro={`For salaried people, business owners, firms and companies. Tax year ${TAX_YEAR} (April 2026 to March 2027).`}
-      disclaimer="This is an estimate for resident taxpayers, using normal rates. It does not cover capital gains, lottery or crypto income, losses brought forward, or interest and late fees. Ask our team before you file."
+      disclaimer="This is an estimate for resident taxpayers, and assumes shares were sold with STT paid. It does not cover lottery or crypto income, losses brought forward, or interest and late fees. Ask our team before you file."
       calculate={calculate}
       tabs={<Tabs label="Taxpayer type" value={type} onChange={setType} options={TYPES} />}
     >
@@ -154,13 +159,24 @@ const TaxCalculator = () => {
             ['below60', 'Below 60'], ['senior', '60 to 79'], ['superSenior', '80 or above'],
           ]} />
           <details className="sm:col-span-2 bg-slate-50 border border-slate-100 rounded-2xl p-4">
+            <summary className="font-bold text-slate-700 cursor-pointer">Capital gains (optional)</summary>
+            <p className="text-xs text-slate-500 mt-3">Enter your profit for the year, not the sale price, after taking off any losses.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4">
+              <NumberField label="Shares and equity funds, held up to 12 months (₹)" hint="Taxed at 20%" {...field('equityShort')} />
+              <NumberField label="Shares and equity funds, held over 12 months (₹)" hint="12.5% above ₹1,25,000" {...field('equityLong')} />
+              <NumberField label="Property, gold or unlisted shares, held over 24 months (₹)" {...field('otherLong')}
+                hint="12.5%. Property bought before 23 July 2024 may cost less under the 20% indexation option: ask us." />
+              <p className="text-xs text-slate-500 self-center">Sold property or gold within 24 months? Add that profit to Other income.</p>
+            </div>
+          </details>
+          <details className="sm:col-span-2 bg-slate-50 border border-slate-100 rounded-2xl p-4">
             <summary className="font-bold text-slate-700 cursor-pointer">Old regime deductions (optional)</summary>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4">
               <NumberField label="80C: PPF, LIC, ELSS, EPF (₹)" hint="Up to ₹1,50,000" {...field('c80')} />
               <NumberField label="80D: health insurance (₹)" hint="₹25,000, or ₹50,000 for a senior; up to ₹1,00,000 with parents" {...field('d80')} />
               <NumberField label="Home loan interest (₹)" hint="Own home, up to ₹2,00,000" {...field('homeLoan')} />
               <NumberField label="Extra NPS (₹)" hint="Up to ₹50,000" {...field('nps')} />
-              {type === 'salaried' && <NumberField label="HRA exemption (₹)" hint="The exempt part only" {...field('hra')} />}
+              {type === 'salaried' && <NumberField label="HRA exemption (₹)" hint="The exempt part only. Our HRA calculator works it out." {...field('hra')} />}
             </div>
           </details>
         </>

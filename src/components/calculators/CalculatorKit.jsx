@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FiArrowRight, FiDownload, FiMessageCircle } from 'react-icons/fi';
+import { FiArrowRight, FiDownload, FiMessageCircle, FiShare2 } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
 import { saveLead } from '../../lib/leads';
 import { downloadReport } from '../../lib/pdf';
@@ -52,6 +52,57 @@ export const CheckField = ({ label, checked, onChange }) => (
   </label>
 );
 
+const SITE = 'https://www.niyatigroup.co.in/calculators';
+const OFFICE_WHATSAPP = '919997070599';
+const whatsappLink = (text, number = '') => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+
+// PDF and WhatsApp buttons for a dark result card.
+// `report` is { calculator, person, headlineLabel, headline, rows, sections?, notes }.
+export const ResultActions = ({ report }) => {
+  const [state, setState] = useState('idle');
+  const { calculator, person, headlineLabel, headline, rows, sections, notes } = report;
+
+  const handleDownload = async () => {
+    setState('making');
+    try {
+      await downloadReport({
+        title: `${calculator} summary`,
+        fileName: `Niyati-Group-${calculator.replace(/\s+/g, '-')}.pdf`,
+        person,
+        sections: sections || [{ heading: 'Result', rows: [...rows, [headlineLabel, headline, true]] }],
+        notes,
+      });
+      setState('idle');
+    } catch (error) {
+      console.error('PDF failed:', error);
+      setState('failed');
+    }
+  };
+
+  const summary = [
+    `*Niyati Group: ${calculator}*`, `${headlineLabel}: ${headline}`,
+    ...rows.filter(([label]) => label !== headlineLabel).map(([label, value]) => `${label}: ${value}`), '', `Try it: ${SITE}`,
+  ].join('\n');
+  const outline = 'w-full py-3 border border-white/40 text-white rounded-xl font-bold flex items-center justify-center gap-2';
+
+  return (
+    <div className="mt-6 space-y-3">
+      <button type="button" onClick={handleDownload} disabled={state === 'making'}
+        className="w-full py-3 bg-white text-slate-900 rounded-xl font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
+        <FiDownload /> {state === 'making' ? 'Preparing PDF...' : 'Download PDF'}
+      </button>
+      {state === 'failed' && <p role="alert" className="text-sm">The PDF could not be created. Please try again.</p>}
+      <a href={whatsappLink(summary)} target="_blank" rel="noopener noreferrer" className={outline}>
+        <FiShare2 /> Send result on WhatsApp
+      </a>
+      <a href={whatsappLink(`Hi Niyati Group, I used your ${calculator} and would like to talk to an expert.`, OFFICE_WHATSAPP)}
+        target="_blank" rel="noopener noreferrer" className={outline}>
+        <FiMessageCircle /> Talk to an expert
+      </a>
+    </div>
+  );
+};
+
 // Page frame shared by every calculator. `calculate` returns
 // { headline, headlineLabel, rows, sections?, details, note?, error? }.
 export const CalculatorPage = ({
@@ -62,7 +113,6 @@ export const CalculatorPage = ({
   const [phone, setPhone] = useState('');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
-  const [making, setMaking] = useState(false);
   const resultRef = useRef(null);
 
   // On phones the result sits below the form, so bring it into view.
@@ -86,27 +136,6 @@ export const CalculatorPage = ({
     setResult(next);
     saveLead({ calculator, name, phone, email: user?.email, details: next.details });
   };
-
-  const handleDownload = async () => {
-    setMaking(true);
-    try {
-      await downloadReport({
-        title: `${calculator} summary`,
-        fileName: `Niyati-Group-${calculator.replace(/\s+/g, '-')}.pdf`,
-        person: name.trim(),
-        sections: result.sections || [{ heading: 'Result', rows: result.rows }],
-        notes: [result.note, disclaimer].filter(Boolean).join(' '),
-      });
-    } catch (err) {
-      console.error('PDF failed:', err);
-      setError('The PDF could not be created. Please try again.');
-    } finally {
-      setMaking(false);
-    }
-  };
-
-  const whatsapp = `https://wa.me/919997070599?text=${encodeURIComponent(
-    `Hi Niyati Group, I used your ${calculator} and would like to talk to an expert.`)}`;
 
   return (
     <div className="min-h-screen bg-[var(--niyati-bg)] py-12 md:py-16">
@@ -158,16 +187,10 @@ export const CalculatorPage = ({
                   ))}
                 </dl>
                 {result.note && <p className="mt-4 text-sm text-teal-50">{result.note}</p>}
-                <div className="mt-6 space-y-3">
-                  <button type="button" onClick={handleDownload} disabled={making}
-                    className="w-full py-3 bg-white text-slate-900 rounded-xl font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
-                    <FiDownload /> {making ? 'Preparing PDF...' : 'Download PDF'}
-                  </button>
-                  <a href={whatsapp} target="_blank" rel="noopener noreferrer"
-                    className="w-full py-3 border border-white/40 text-white rounded-xl font-bold flex items-center justify-center gap-2">
-                    <FiMessageCircle /> Talk to an expert
-                  </a>
-                </div>
+                <ResultActions report={{
+                  ...result, calculator, person: name.trim(),
+                  notes: [result.note, disclaimer].filter(Boolean).join(' '),
+                }} />
               </div>
             ) : (
               <div className="bg-teal-50 border border-dashed border-teal-200 rounded-3xl p-8 text-center text-slate-600">
