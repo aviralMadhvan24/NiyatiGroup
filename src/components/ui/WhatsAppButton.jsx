@@ -8,7 +8,7 @@ const WhatsAppButton = () => {
       href="https://wa.me/+919997070599"
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-8 right-8 z-50 group"
+      className="fixed bottom-8 right-8 z-40 group"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
     >

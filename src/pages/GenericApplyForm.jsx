@@ -3,6 +3,9 @@ import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { motion, AnimatePresence } from "framer-motion";
 import { FiUsers, FiMail, FiPhone, FiMapPin, FiBriefcase, FiUploadCloud, FiCreditCard, FiX, FiCheck, FiArrowRight } from "react-icons/fi";
+import PlacementTerms from "../components/ui/PlacementTerms";
+import { FIRST_SALARY_PERCENT, REGISTRATION_FEE, UPI_ID, UPI_LINK, feeTermsRecord } from "../config/placementFee";
+import { PHONE_PATTERN, inr } from "../lib/format";
 
 const CLOUDINARY_URL = "https://api.cloudinary.com/v1_1/djs7dznnh/auto/upload";
 const CLOUDINARY_PRESET = "niyatigroup";
@@ -17,6 +20,7 @@ const GenericApplyForm = () => {
     cvUrl: "",
   });
 
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [file, setFile] = useState(null);
   const [paymentFile, setPaymentFile] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -85,6 +89,7 @@ const GenericApplyForm = () => {
 
       await addDoc(collection(db, "genericjobApplications"), {
         ...formData,
+        feeTerms: feeTermsRecord(),
         cvUrl,
         paymentScreenshot: paymentScreenshotUrl,
         createdAt: serverTimestamp()
@@ -103,8 +108,11 @@ const GenericApplyForm = () => {
       setFile(null);
       setPaymentFile(null);
       setHasClickedPay(false);
+      setTermsAccepted(false);
+      e.target.reset();
 
     } catch (error) {
+      console.error("Error submitting form:", error);
       alert("Error submitting form. Try again.");
     } finally {
       setSubmitting(false);
@@ -112,7 +120,7 @@ const GenericApplyForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
       
       <div className="max-w-4xl mx-auto relative z-10">
         <header className="text-center mb-12">
@@ -148,7 +156,7 @@ const GenericApplyForm = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="relative">
                     <FiPhone className="absolute top-4 left-4 text-teal-900" />
-                    <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required placeholder="Phone" className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-teal-500 font-medium" />
+                    <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required pattern={PHONE_PATTERN} title="10-digit Indian mobile number" placeholder="Phone" className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-teal-500 font-medium" />
                   </div>
                   <div className="relative">
                     <FiMapPin className="absolute top-4 left-4 text-teal-900" />
@@ -171,6 +179,8 @@ const GenericApplyForm = () => {
                    <p className="text-xs font-bold text-slate-500">{file ? file.name : "Upload CV/Resume (PDF)"}</p>
                 </div>
 
+                <PlacementTerms accepted={termsAccepted} onChange={setTermsAccepted} disabled={submitting} />
+
                 {hasClickedPay && (
                   <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="p-6 bg-emerald-50 rounded-2xl border border-emerald-100 text-center relative">
                      <input type="file" accept="image/*" onChange={(e) => setPaymentFile(e.target.files[0])} required className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
@@ -180,7 +190,7 @@ const GenericApplyForm = () => {
                 )}
 
                 <motion.button type="submit" disabled={submitting} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full py-4 bg-teal-600 text-white rounded-2xl font-bold shadow-xl shadow-teal-900/10 transition-all flex items-center justify-center gap-2">
-                   {hasClickedPay ? (submitting ? "Submitting..." : "Submit Profile") : "Proceed to Registration Fee (₹500)"}
+                   {hasClickedPay ? (submitting ? "Submitting..." : "Submit Profile") : `Pay registration fee (${inr(REGISTRATION_FEE)})`}
                    <FiArrowRight />
                 </motion.button>
               </form>
@@ -217,14 +227,14 @@ const GenericApplyForm = () => {
       <AnimatePresence>
         {showPaymentModal && (
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-center items-center z-50 p-4">
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white p-8 rounded-[2.5rem] shadow-2xl w-full max-w-sm text-center relative">
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white p-8 rounded-[2.5rem] shadow-2xl w-full max-w-sm max-h-full overflow-y-auto text-center relative">
               <button onClick={() => setShowPaymentModal(false)} className="absolute top-6 right-6 text-slate-400 hover:text-slate-800">
                 <FiX size={24} />
               </button>
 
               <h3 className="text-xl font-bold text-slate-800 mb-6">Registration Fee</h3>
               <div className="bg-teal-50 p-6 rounded-2xl border border-teal-100 mb-6">
-                 <p className="text-teal-600 font-black text-3xl font-poppins mb-1">₹500</p>
+                 <p className="text-teal-600 font-black text-3xl font-poppins mb-1">{inr(REGISTRATION_FEE)}</p>
                  <p className="text-[10px] text-teal-600/60 font-black uppercase tracking-[0.2em]">One-time Enrollment</p>
               </div>
 
@@ -234,8 +244,13 @@ const GenericApplyForm = () => {
                  <img src="/qrniyati.jpg" alt="UPI QR" className="w-48 h-48 mx-auto rounded-lg" />
               </div>
 
+              <p className="text-slate-700 text-sm mb-4">
+                This fee is not refundable. After you join a job through us, {FIRST_SALARY_PERCENT}% of your first salary is due, less this {inr(REGISTRATION_FEE)}.
+              </p>
+              <p className="text-slate-800 text-sm font-bold mb-4 break-all">UPI ID: {UPI_ID}</p>
+
               <div className="space-y-3">
-                 <a href="upi://pay?pa=nitishsaxena8-2@okhsfcbank&pn=NIYATI%20GROUP&am=500&cu=INR" className="flex items-center justify-center gap-2 w-full py-4 bg-teal-600 text-white rounded-2xl font-bold shadow-xl shadow-teal-900/10 transition-all hover:bg-teal-700">
+                 <a href={UPI_LINK} className="flex items-center justify-center gap-2 w-full py-4 bg-teal-600 text-white rounded-2xl font-bold shadow-xl shadow-teal-900/10 transition-all hover:bg-teal-700">
                     <FiCreditCard />
                     Pay via UPI Phone App
                  </a>

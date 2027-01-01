@@ -12,21 +12,37 @@
   --color-gray-600: #0f172a;
   --color-gray-500: #1e293b;
   --color-gray-400: #334155;
+  --color-primary: var(--color-teal-600);
+  --color-accent: var(--color-teal-700);
 }
 
 /* ─── NiyatiGroup Consistent Theme Tokens ─── */
 :root {
-  --niyati-bg: #e8f4f8;
-  --niyati-bg-alt: #dceef4;
-  --niyati-card-from: #0f766e;
-  --niyati-card-via: #0d9488;
-  --niyati-card-to: #115e59;
-  --niyati-primary: #0d9488;
-  --niyati-accent: #14b8a6;
-  --niyati-dark: #134e4a;
+  --niyati-bg: #f6f5f3;
+  --niyati-bg-alt: #ebe9e5;
+  --niyati-card-deep: #1b1c20;
   --niyati-navy: #0f172a;
+  --niyati-heading: #000000;
   --niyati-text: #020617;
   --niyati-text-muted: #1e293b;
+}
+
+/* ─── Brand colours: charcoal and burgundy ───
+   Pages use the teal-* class names; these values decide what they look like.
+   500-800 burgundy (buttons, links), 900-950 charcoal (footer, icons),
+   50-400 pale tints (light panels, and text on dark cards). */
+:root {
+  --color-teal-50: #faf6f5;
+  --color-teal-100: #efe7e5;
+  --color-teal-200: #ddcfcc;
+  --color-teal-300: #ecc8bf;
+  --color-teal-400: #d99f97;
+  --color-teal-500: #a23a50;
+  --color-teal-600: #7d2238;
+  --color-teal-700: #681b2e;
+  --color-teal-800: #4f1523;
+  --color-teal-900: #24262b;
+  --color-teal-950: #17181c;
 }
 
 html {
@@ -51,10 +67,16 @@ body {
   background-color: var(--niyati-bg);
 }
 
+/* In the base layer so text-white etc. on a heading can override it */
+@layer base {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Poppins', sans-serif;
-  color: #000000;
+  color: var(--niyati-heading);
   @apply font-bold;
+}
+  :is(.niyati-card, .niyati-card-dark) :is(h1, h2, h3, h4, h5, h6) {
+    color: #ffffff;
+  }
 }
 
 input::placeholder, 
@@ -92,28 +114,21 @@ input, select, textarea {
 
 /* ─── Consistent Card Styling ─── */
 .niyati-card {
-  background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #115e59 100%);
-  border: 1px solid rgba(20, 184, 166, 0.2);
+  background: linear-gradient(135deg, #34373e 0%, #24262b 100%);
+  border: 1px solid #3f424a;
   border-radius: 1.5rem;
-  box-shadow: 0 20px 60px -12px rgba(13, 148, 136, 0.25);
+  box-shadow: 0 16px 40px -16px rgba(23, 24, 28, 0.35);
 }
 
 .niyati-card-dark {
-  background: linear-gradient(160deg, #0d9488 0%, #064e3b 100%);
+  background: linear-gradient(160deg, #34373e 0%, var(--niyati-card-deep) 100%);
   color: white;
-  box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.05);
+  border-radius: 1.5rem;
 }
 
-/* ─── Background Pattern ─── */
-.niyati-bg-pattern {
-  background-image:
-    radial-gradient(circle at 20% 50%, rgba(14, 165, 150, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(14, 165, 150, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 60% 80%, rgba(14, 165, 150, 0.05) 0%, transparent 50%);
-}
 
 /* ─── Select dropdown fix for dark cards ─── */
 select option {
-  background: #134e4a;
+  background: var(--color-teal-900);
   color: white;
 }

@@ -51,7 +51,7 @@ const AddLoanOffer = () => {
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
       <div className="max-w-3xl mx-auto relative z-10">
         <header className="text-center mb-12">
            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>

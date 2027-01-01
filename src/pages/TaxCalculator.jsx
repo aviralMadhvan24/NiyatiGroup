@@ -1,90 +1,171 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Calculator, BookOpen, MessageCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { CalculatorPage, CheckField, NumberField, SelectField, Tabs } from '../components/calculators/CalculatorKit';
+import { TAX_YEAR, compareRegimes, presumptiveIncome, taxOnCompany, taxOnFirm } from '../lib/tax';
+import { inr, num } from '../lib/format';
+
+const TYPES = [['salaried', 'Salaried'], ['business', 'Business'], ['firm', 'Firm / LLP'], ['company', 'Company']];
+const BLANK = {
+  salary: '', other: '', digital: '', cash: '', receipts: '', expenses: '',
+  hra: '', c80: '', d80: '', homeLoan: '', nps: '',
+};
+
+const taxRows = (t) => [
+  ['Taxable income', inr(t.taxableIncome)],
+  ['Tax before rebate', inr(t.baseTax)],
+  ...(t.rebate ? [['Rebate', `- ${inr(t.rebate)}`]] : []),
+  ...(t.surcharge ? [['Surcharge', inr(t.surcharge)]] : []),
+  ['Health and education cess (4%)', inr(t.cess)],
+  ['Total tax', inr(t.total), true],
+];
 
 const TaxCalculator = () => {
- return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-24 pb-20">
-      
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 py-12">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }} 
-          animate={{ opacity: 1, y: 0 }} 
-          className="max-w-4xl mx-auto"
-        >
-          <header className="text-center mb-12">
-             <div className="inline-flex items-center px-4 py-2 mb-6 font-bold rounded-full text-teal-700 bg-teal-50 border border-teal-100 shadow-sm">
-                <Calculator className="mr-2 h-4 w-4" />
-                Planning Tools
-             </div>
-             <h2 className="text-4xl md:text-5xl font-bold text-slate-800">
-               Income Tax <span className="text-teal-600">Calculator</span>
-             </h2>
-          </header>
+  const [type, setType] = useState('salaried');
+  const [method, setMethod] = useState('business');
+  const [ageGroup, setAgeGroup] = useState('below60');
+  const [smallTurnover, setSmallTurnover] = useState(true);
+  const [v, setV] = useState(BLANK);
+  const field = (key) => ({ value: v[key], onChange: (value) => setV((prev) => ({ ...prev, [key]: value })) });
+  const isIndividual = type === 'salaried' || type === 'business';
+  const usesBooks = type === 'firm' || type === 'company' || (type === 'business' && method === 'actual');
 
-          <div className="bg-white p-6 md:p-10 rounded-[3rem] shadow-2xl shadow-teal-900/10 border border-teal-50 overflow-hidden">
-            <div className="w-full mb-8 relative" style={{ height: '700px' }}>
-              {/* Overlay div with heading - Modernized */}
-              <div 
-                className="absolute top-0 left-0 right-0 h-32 bg-white/80 backdrop-blur-md rounded-t-[2rem] z-20 flex items-center justify-center border-b border-teal-50"
-                style={{ pointerEvents: 'none' }}
-              >
-                <div className="text-center">
-                  <h3 className="text-xl font-bold text-slate-800">Interactive Calculation Tool</h3>
-                  <p className="text-teal-600 text-xs font-bold uppercase tracking-widest mt-1">Estimations & Planning</p>
-                </div>
-              </div>
-              
-              {/* ClearTax iframe */}
-              <iframe
-                src="https://cleartax.in/paytax/taxcalculator/embed"
-                title="ClearTax Income Tax Calculator"
-                width="100%"
-                height="650"
-                className="absolute top-0 left-0 w-full h-full"
-                style={{ 
-                  border: 'none', 
-                  borderRadius: '2rem', 
-                  backgroundColor: '#f8fafc',
-                  zIndex: 10
-                }}
-              />
-              
-              <div className="absolute bottom-4 left-0 right-0 text-center z-20">
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest italic">
-                  **TERMS AND CONDITIONS APPLIED**
-                </p>
-              </div>
+  const calculate = () => {
+    const typeName = TYPES.find(([key]) => key === type)[1];
+    const profit = num(v.receipts) - num(v.expenses);
+
+    if (usesBooks && !num(v.receipts)) return { error: 'Enter your yearly turnover.' };
+
+    if (type === 'firm') {
+      const tax = taxOnFirm(profit);
+      return {
+        headlineLabel: `Income tax for ${TAX_YEAR}`, headline: inr(tax.total), rows: taxRows(tax),
+        sections: [
+          { heading: 'Firm / LLP income', rows: [['Turnover', inr(num(v.receipts))], ['Expenses', inr(num(v.expenses))], ['Profit', inr(profit)]] },
+          { heading: 'Tax at 30%', rows: taxRows(tax) },
+        ],
+        details: { type: typeName, turnover: num(v.receipts), profit, tax: tax.total },
+      };
+    }
+
+    if (type === 'company') {
+      const { concessional, normal } = taxOnCompany(profit, { smallTurnover });
+      const best = Math.min(concessional.total, normal.total);
+      const normalLabel = `Normal rate (${normal.rate * 100}%)`;
+      return {
+        headlineLabel: `Lowest income tax for ${TAX_YEAR}`, headline: inr(best),
+        rows: [['Profit', inr(profit)], ['22% option (section 200)', inr(concessional.total)], [normalLabel, inr(normal.total)]],
+        sections: [
+          { heading: 'Company income', rows: [['Turnover', inr(num(v.receipts))], ['Expenses', inr(num(v.expenses))], ['Profit', inr(profit)]] },
+          { heading: '22% option (section 200)', rows: taxRows(concessional) },
+          { heading: normalLabel, rows: taxRows(normal) },
+        ],
+        note: 'The 22% option gives up most deductions and cannot be reversed later. Minimum Alternate Tax may raise the normal-rate figure.',
+        details: { type: typeName, turnover: num(v.receipts), profit, tax: best },
+      };
+    }
+
+    let business = 0;
+    const incomeRows = [];
+    if (type === 'salaried') {
+      if (!num(v.salary)) return { error: 'Enter your yearly salary.' };
+      incomeRows.push(['Salary', inr(num(v.salary))]);
+    } else if (method === 'actual') {
+      if (profit < 0) return { error: 'Your expenses are higher than your turnover. Talk to our team about carrying the loss forward.' };
+      business = profit;
+      incomeRows.push(['Turnover', inr(num(v.receipts))], ['Expenses', inr(num(v.expenses))], ['Business profit', inr(profit)]);
+    } else {
+      const p = presumptiveIncome({ kind: method, digital: num(v.digital), cash: num(v.cash) });
+      if (!p.receipts) return { error: 'Enter your yearly receipts.' };
+      if (!p.eligible) {
+        return { error: `Receipts of ${inr(p.receipts)} are above the ${inr(p.limit)} limit for this scheme. Choose "Actual profit from books" instead.` };
+      }
+      business = p.income;
+      incomeRows.push(['Total receipts', inr(p.receipts)], ['Presumed profit', inr(p.income)]);
+    }
+    incomeRows.push(['Other income', inr(num(v.other))]);
+
+    const deductions = Object.fromEntries(['hra', 'c80', 'd80', 'homeLoan', 'nps'].map((k) => [k, num(v[k])]));
+    const r = compareRegimes({
+      salary: type === 'salaried' ? num(v.salary) : 0, business, other: num(v.other), ageGroup, deductions,
+    });
+    const best = r[r.better];
+    const names = { new: 'New regime', old: 'Old regime' };
+    return {
+      headlineLabel: r.saving ? `Lowest tax for ${TAX_YEAR}: ${names[r.better].toLowerCase()}` : `Income tax for ${TAX_YEAR}`,
+      headline: inr(best.total),
+      rows: [
+        ['Total income', inr(r.gross)],
+        ['New regime tax', inr(r.new.total), r.better === 'new'],
+        ['Old regime tax', inr(r.old.total), r.better === 'old'],
+        ['You save', inr(r.saving)],
+        ['Average per month', inr(best.total / 12)],
+      ],
+      sections: [
+        { heading: 'Income', rows: [...incomeRows, ['Total income', inr(r.gross), true]] },
+        ...['new', 'old'].map((k) => ({ heading: names[k], rows: [['Deductions', inr(r[k].deductions)], ...taxRows(r[k])] })),
+      ],
+      note: r.saving ? `The ${names[r.better].toLowerCase()} is cheaper by ${inr(r.saving)}.` : 'Both regimes give the same tax.',
+      details: { type: typeName, income: r.gross, betterRegime: names[r.better], tax: best.total },
+    };
+  };
+
+  return (
+    <CalculatorPage
+      name="Income Tax Calculator"
+      title="Income tax calculator"
+      intro={`For salaried people, business owners, firms and companies. Tax year ${TAX_YEAR} (April 2026 to March 2027).`}
+      disclaimer="This is an estimate for resident taxpayers, using normal rates. It does not cover capital gains, lottery or crypto income, losses brought forward, or interest and late fees. Ask our team before you file."
+      calculate={calculate}
+      tabs={<Tabs label="Taxpayer type" value={type} onChange={setType} options={TYPES} />}
+    >
+      {type === 'salaried' && <NumberField label="Yearly salary (₹)" hint="Before any deduction" {...field('salary')} />}
+
+      {type === 'business' && (
+        <div className="sm:col-span-2">
+          <SelectField label="How is your profit worked out?" value={method} onChange={setMethod} options={[
+            ['business', 'Small business (6% / 8%)'],
+            ['profession', 'Doctor, lawyer, CA etc. (50%)'],
+            ['actual', 'Actual profit from books'],
+          ]} />
+        </div>
+      )}
+      {type === 'business' && method !== 'actual' && (
+        <>
+          <NumberField label="Received by bank / UPI / card (₹)" hint="For the whole year" {...field('digital')} />
+          <NumberField label="Received in cash (₹)" hint="For the whole year" {...field('cash')} />
+        </>
+      )}
+      {usesBooks && (
+        <>
+          <NumberField label="Yearly turnover (₹)" {...field('receipts')} />
+          <NumberField label="Yearly expenses (₹)" {...field('expenses')}
+            hint={type === 'firm' ? "Include partners' salary and interest allowed by law" : 'Include depreciation'} />
+        </>
+      )}
+      {type === 'company' && (
+        <div className="sm:col-span-2">
+          <CheckField label="Turnover in 2024-25 was ₹400 crore or less" checked={smallTurnover} onChange={setSmallTurnover} />
+        </div>
+      )}
+
+      {isIndividual && (
+        <>
+          <NumberField label="Other income (₹)" hint="Interest, rent and so on" {...field('other')} />
+          <SelectField label="Your age" value={ageGroup} onChange={setAgeGroup} options={[
+            ['below60', 'Below 60'], ['senior', '60 to 79'], ['superSenior', '80 or above'],
+          ]} />
+          <details className="sm:col-span-2 bg-slate-50 border border-slate-100 rounded-2xl p-4">
+            <summary className="font-bold text-slate-700 cursor-pointer">Old regime deductions (optional)</summary>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4">
+              <NumberField label="80C: PPF, LIC, ELSS, EPF (₹)" hint="Up to ₹1,50,000" {...field('c80')} />
+              <NumberField label="80D: health insurance (₹)" hint="₹25,000, or ₹50,000 for a senior; up to ₹1,00,000 with parents" {...field('d80')} />
+              <NumberField label="Home loan interest (₹)" hint="Own home, up to ₹2,00,000" {...field('homeLoan')} />
+              <NumberField label="Extra NPS (₹)" hint="Up to ₹50,000" {...field('nps')} />
+              {type === 'salaried' && <NumberField label="HRA exemption (₹)" hint="The exempt part only" {...field('hra')} />}
             </div>
-            
-            {/* Learn & WhatsApp */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/tax" className="flex-1">
-                <motion.button 
-                  whileHover={{ scale: 1.05, backgroundColor: '#f1f5f9' }} 
-                  whileTap={{ scale: 0.95 }} 
-                  className="w-full px-6 py-4 bg-slate-100 text-slate-600 rounded-2xl font-bold transition-all flex items-center justify-center gap-2"
-                >
-                  <BookOpen className="h-5 w-5" />
-                  View Tax Services
-                </motion.button>
-              </Link>
-              <a href="https://wa.me/+919997070599?text=Hi%20NiyatiGroup%20I%20need%20help%20with%20tax%20planning" target="_blank" rel="noopener noreferrer" className="flex-1">
-                <motion.button 
-                  whileHover={{ scale: 1.05, backgroundColor: '#10b981' }} 
-                  whileTap={{ scale: 0.95 }} 
-                  className="w-full px-6 py-4 bg-emerald-500 text-white rounded-2xl font-bold shadow-xl shadow-emerald-900/10 transition-all flex items-center justify-center gap-2"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  WhatsApp Expert
-                </motion.button>
-              </a>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </div>
+          </details>
+        </>
+      )}
+    </CalculatorPage>
   );
 };
 

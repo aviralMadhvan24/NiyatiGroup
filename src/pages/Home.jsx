@@ -66,7 +66,7 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] pt-16">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-16">
       
       {/* Notifications Batch */}
       <div className="absolute top-20 left-0 right-0 z-20 space-y-2 pointer-events-none">
@@ -137,15 +137,15 @@ const Home = () => {
               Comprehensive business solutions through our specialized divisions in tax consultancy, loan assistance, and recruitment services.
             </p>
 
-            <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
               <Link to="/services">
                 <motion.button
-                  whileHover={{ scale: 1.03, backgroundColor: '#10b981' }}
+                  whileHover={{ scale: 1.03, backgroundColor: 'var(--color-teal-600)' }}
                   whileTap={{ scale: 0.98 }}
                   className="flex items-center justify-center gap-2 px-8 py-4 bg-teal-500 text-white font-bold rounded-xl shadow-xl shadow-teal-900/20 transition-all group"
                 >
                   <FiBriefcase className="text-xl" />
-                 <span className="text-black">Explore Our Services</span>
+                 <span>Explore Our Services</span>
                   <FiChevronRight className="transition-transform group-hover:translate-x-1" />
                 </motion.button>
               </Link>
@@ -223,7 +223,7 @@ const Home = () => {
             {/* Office 2 */}
             <motion.div 
               whileHover={{ y: -5 }}
-              className="bg-white p-6 rounded-3xl shadow-xl shadow-teal-900/5 border border-teal-50 border-t-4 border-t-emerald-600 overflow-hidden"
+              className="bg-white p-6 rounded-3xl shadow-xl shadow-teal-900/5 border border-teal-50 border-t-4 border-t-teal-600 overflow-hidden"
             >
               <h3 className="text-xl font-bold text-slate-800 mb-2">Branch Office - Uttarakhand</h3>
               <p className="text-slate-500 mb-6 text-sm">

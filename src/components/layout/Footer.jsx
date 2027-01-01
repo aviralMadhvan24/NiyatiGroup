@@ -47,7 +47,7 @@ const Footer = () => {
       {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full">
-          <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#14b8a612_1px,transparent_1px),linear-gradient(to_bottom,#14b8a612_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+          <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,var(--color-teal-500)12_1px,transparent_1px),linear-gradient(to_bottom,var(--color-teal-500)12_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         </div>
       </div>
 
@@ -85,7 +85,7 @@ const Footer = () => {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ y: -3, color: '#14b8a6' }}
+                    whileHover={{ y: -3, color: 'var(--color-teal-500)' }}
                     whileTap={{ scale: 0.95 }}
                     className="bg-teal-900/50 p-2 rounded-lg border border-teal-800 hover:border-teal-500/30 text-gray-400 hover:text-teal-400 transition-all"
                     initial={{ opacity: 0 }}
@@ -167,6 +167,7 @@ const Footer = () => {
                 { name: 'Home', path: '/' },
                 { name: 'About Us', path: '/about' },
                 { name: 'Services', path: '/services' },
+                { name: 'Calculators', path: '/calculators' },
                 { name: 'Contact', path: '/contact' }
               ].map((link, index) => (
                 <motion.li

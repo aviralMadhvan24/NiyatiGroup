@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FiTrendingUp, FiCheck, FiShield, FiArrowRight, FiTrash2 } from 'react-icons/fi';
 
-const ADMIN_EMAIL = "niyatigroup1@gmail.com";
+import { ADMIN_EMAIL } from '../config/admin';
 
 const LoanOffers = () => {
   const [loanOffers, setLoanOffers] = useState([]);
@@ -48,14 +48,14 @@ const LoanOffers = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-[#e8f4f8]">
+      <div className="flex justify-center items-center min-h-screen bg-[var(--niyati-bg)]">
         <div className="animate-spin rounded-full h-12 w-12 border-4 border-teal-100 border-t-teal-600"></div>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[#e8f4f8] py-24 px-4 sm:px-6">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] py-24 px-4 sm:px-6">
       
       <div className="relative z-10 max-w-6xl mx-auto">
         <header className="text-center mb-16">
@@ -132,9 +132,9 @@ const LoanOffers = () => {
                 </div>
 
                 <div className="p-8 pt-4 relative z-10">
-                   <Link to={`/loanapply`} className="block">
+                   <Link to="/loanapply" state={{ offerTitle: offer.title }} className="block">
                       <motion.button
-                        whileHover={{ scale: 1.03, backgroundColor: '#ffffff', color: '#0d9488' }}
+                        whileHover={{ scale: 1.03, backgroundColor: '#ffffff', color: 'var(--color-teal-600)' }}
                         whileTap={{ scale: 0.97 }}
                         className="w-full py-4 bg-teal-500/20 hover:bg-white border border-white/30 text-white rounded-xl font-bold shadow-xl transition-all flex items-center justify-center gap-2"
                       >

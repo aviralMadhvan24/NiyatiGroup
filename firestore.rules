@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'niyatigroup1@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Public listings: the home page reads these before anyone logs in.
+    match /jobPosts/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /loanOffers/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Personal data: signed-in visitors can submit, only the admin can read.
+    match /jobApplications/{id} {
+      allow create: if signedIn();
+      allow read, update, delete: if isAdmin();
+    }
+    match /genericjobApplications/{id} {
+      allow create: if signedIn();
+      allow read, update, delete: if isAdmin();
+    }
+    match /loanApplications/{id} {
+      allow create: if signedIn();
+      allow read, update, delete: if isAdmin();
+    }
+    match /calculatorLeads/{id} {
+      allow create: if signedIn()
+        && request.resource.data.name is string && request.resource.data.name.size() <= 200
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

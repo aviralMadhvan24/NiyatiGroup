@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { FIRST_SALARY_PERCENT, REGISTRATION_FEE } from '../config/placementFee';
 import { FiArrowLeft, FiCheck, FiLock, FiShield, FiUser, FiBook, FiBriefcase, FiDollarSign } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 
@@ -8,7 +9,7 @@ const LegalPages = ({ page }) => {
   const isTerms = page === 'terms';
   
   return (
-    <div className="min-h-screen niyati-bg-pattern bg-[#e8f4f8] text-slate-600">
+    <div className="min-h-screen bg-[var(--niyati-bg)] text-slate-600">
       {/* Navigation */}
       <nav className="bg-white/80 backdrop-blur-md py-4 px-4 sm:px-6 shadow-xl shadow-teal-900/5">
         <div className="container mx-auto flex items-center justify-between">
@@ -112,7 +113,8 @@ const LegalPages = ({ page }) => {
                       { h: "2. Service Description", p: "Niyati Group provides financial consultation, tax services, loan assistance, and recruitment services. All services are subject to availability and may be modified or discontinued without notice." },
                       { h: "3. User Responsibilities", p: "Users must provide accurate and complete information when using our services. You are responsible for maintaining the confidentiality of your account information." },
                       { h: "4. Financial Services", p: "Our tax and loan services are provided for informational purposes only and do not constitute financial advice. Consult with a professional before making decisions." },
-                      { h: "5. Recruitment Services", p: "Job placements are subject to employer requirements and candidate qualifications. Niyati Group does not guarantee employment." }
+                      { h: "5. Recruitment Services", p: "Job placements are subject to employer requirements and candidate qualifications. Niyati Group does not guarantee employment." },
+                      { h: "6. Placement Fees", p: `Job applicants pay a registration fee of ₹${REGISTRATION_FEE} when applying. This fee is not refundable, even if you do not get a job. If you get a job through Niyati Group, ${FIRST_SALARY_PERCENT}% of your first salary is payable after joining, and the ₹${REGISTRATION_FEE} already paid is taken off that amount.` }
                     ].map((item, i) => (
                       <div key={i}>
                         <h3 className="font-black text-slate-800 mb-3 text-lg">{item.h}</h3>
@@ -123,7 +125,7 @@ const LegalPages = ({ page }) => {
                 ) : (
                   <>
                     {[
-                      { h: "1. Information We Collect", p: "We collect personal information when you register, use our services, or communicate with us. This may include contact info, financial details, and employment history." },
+                      { h: "1. Information We Collect", p: "We collect personal information when you register, use our services, or communicate with us. This may include contact info, financial details, and employment history. When you use a calculator, we save your name, phone number, email and the figures you enter." },
                       { h: "2. How We Use Information", p: "We use your information to provide and improve our services, process transactions, and comply with legal obligations. We do not sell your personal information." },
                       { h: "3. Data Protection", p: "We implement industry-standard security measures to protect your information. All financial transactions are encrypted using SSL technology." },
                       { h: "4. Third-Party Services", p: "We may use trusted third-party services to process payments and verify information. These partners are required to maintain strict confidentiality." }
