@@ -43,14 +43,14 @@ const AdminLoanApplications = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] flex justify-center items-center">
+      <div className="min-h-screen bg-[var(--niyati-bg)] flex justify-center items-center">
         <div className="animate-spin rounded-full h-12 w-12 border-4 border-teal-500 border-t-transparent"></div>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
       <div className="container mx-auto max-w-5xl relative z-10">
         <header className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>

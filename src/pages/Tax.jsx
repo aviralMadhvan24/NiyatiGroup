@@ -51,7 +51,7 @@ const Tax = () => {
   ];
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20">
       
       <div className="relative z-10">
         {/* Hero Section */}
@@ -71,7 +71,7 @@ const Tax = () => {
                 Comprehensive tax solutions for individuals and businesses, delivered with precision and deep expertise.
               </p>
               
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link to="/calculator">
                   <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-8 py-4 bg-teal-600 text-white font-bold rounded-xl shadow-xl shadow-teal-900/10 transition-all flex items-center gap-2">
                     <LuCalculator />
@@ -159,7 +159,7 @@ const Tax = () => {
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Optimize Your Tax Strategy?</h2>
               <p className="text-xl text-teal-50/70 max-w-2xl mx-auto mb-10 leading-relaxed font-medium">Let our experts handle your tax needs with precision and care.</p>
               
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link to="/contact">
                   <motion.button whileHover={{ scale: 1.05, bg: '#ffffff', color: 'var(--color-teal-600)' }} whileTap={{ scale: 0.95 }} className="px-10 py-4 bg-white text-teal-700 rounded-xl font-bold shadow-2xl transition-all">
                     Get Started Now

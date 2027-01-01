@@ -50,7 +50,7 @@ const AdminPage = () => {
   ];
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <header className="mb-12">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>

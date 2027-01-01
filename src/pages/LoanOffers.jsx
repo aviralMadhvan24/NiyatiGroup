@@ -55,7 +55,7 @@ const LoanOffers = () => {
   }
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] py-24 px-4 sm:px-6">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] py-24 px-4 sm:px-6">
       
       <div className="relative z-10 max-w-6xl mx-auto">
         <header className="text-center mb-16">

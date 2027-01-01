@@ -10,7 +10,7 @@ const CALCULATORS = [
 ];
 
 const Calculators = () => (
-  <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] py-12 md:py-16">
+  <div className="min-h-screen bg-[var(--niyati-bg)] py-12 md:py-16">
     <div className="max-w-5xl mx-auto px-4 md:px-6">
       <h1 className="text-3xl md:text-5xl font-bold text-slate-800 mb-3">Calculators</h1>
       <p className="text-slate-500 md:text-lg mb-10">Free tools to plan your tax, savings, insurance and loans.</p>

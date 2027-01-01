@@ -5,7 +5,7 @@ import { FiDollarSign, FiUsers, FiTrendingUp, FiCheck, FiArrowRight, FiPhone } f
 
 const Services = () => {
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20">
       
       <div className="relative z-10">
         {/* Hero Section */}
@@ -238,7 +238,7 @@ const Services = () => {
               <p className="text-xl text-teal-50/70 max-w-2xl mx-auto mb-10 leading-relaxed">
                 Whether you need tax expertise, recruitment solutions, or financial services, our team is ready to assist you.
               </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link to="/contact">
                   <motion.button
                     whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: 'var(--color-teal-600)' }}

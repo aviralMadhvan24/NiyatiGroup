@@ -15,4 +15,5 @@ export const feeTermsRecord = () => ({
   registrationFee: REGISTRATION_FEE,
   firstSalaryPercent: FIRST_SALARY_PERCENT,
   registrationFeeAdjusted: true,
+  registrationFeeRefundable: false,
 });

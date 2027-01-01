@@ -61,7 +61,7 @@ const LoanServices = () => {
   ];
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20">
       
       <div className="relative z-10">
         {/* Hero Section */}
@@ -81,7 +81,7 @@ const LoanServices = () => {
             <p className="text-lg text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
               Tailored financial solutions for your personal and business needs, powered by trusted banking partnerships.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link to="/loans/calculate">
                 <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="px-8 py-4 bg-teal-600 text-white font-bold rounded-xl shadow-xl shadow-teal-900/10 transition-all flex items-center justify-center gap-2">
                   <LuCalculator />
@@ -175,7 +175,7 @@ const LoanServices = () => {
                  <p className="text-lg text-teal-50/70 max-w-2xl mx-auto mb-10 leading-relaxed">
                     Our advisors help you choose the best rates and tenure across all top banks in India.
                  </p>
-                 <div className="flex flex-col sm:flex-row justify-center gap-4">
+                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <Link to="/contact">
                        <motion.button whileHover={{ scale: 1.05, bg: '#ffffff', color: 'var(--color-teal-600)' }} whileTap={{ scale: 0.95 }} className="px-10 py-4 bg-white text-teal-700 rounded-xl font-bold shadow-2xl transition-all">
                           Talk to Advisor

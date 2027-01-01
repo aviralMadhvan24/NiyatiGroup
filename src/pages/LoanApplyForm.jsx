@@ -63,7 +63,7 @@ const LoanApplyForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20 flex items-center justify-center px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 flex items-center justify-center px-4">
       
       <div className="w-full max-w-4xl relative z-10">
         <header className="text-center mb-12">

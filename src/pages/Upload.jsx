@@ -5,7 +5,7 @@ import { FiUploadCloud, FiShield, FiLock, FiTerminal } from 'react-icons/fi';
 
 const Upload = () => {
   return (
-    <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)]">
+    <div className="min-h-screen bg-[var(--niyati-bg)]">
       {/* Page Header */}
       <section className="pt-32 pb-20">
         <div className="container mx-auto px-4 md:px-6 relative z-10">

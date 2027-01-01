@@ -9,7 +9,7 @@ const LegalPages = ({ page }) => {
   const isTerms = page === 'terms';
   
   return (
-    <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] text-slate-600">
+    <div className="min-h-screen bg-[var(--niyati-bg)] text-slate-600">
       {/* Navigation */}
       <nav className="bg-white/80 backdrop-blur-md py-4 px-4 sm:px-6 shadow-xl shadow-teal-900/5">
         <div className="container mx-auto flex items-center justify-between">
@@ -114,7 +114,7 @@ const LegalPages = ({ page }) => {
                       { h: "3. User Responsibilities", p: "Users must provide accurate and complete information when using our services. You are responsible for maintaining the confidentiality of your account information." },
                       { h: "4. Financial Services", p: "Our tax and loan services are provided for informational purposes only and do not constitute financial advice. Consult with a professional before making decisions." },
                       { h: "5. Recruitment Services", p: "Job placements are subject to employer requirements and candidate qualifications. Niyati Group does not guarantee employment." },
-                      { h: "6. Placement Fees", p: `Job applicants pay a registration fee of ₹${REGISTRATION_FEE} when applying. If you get a job through Niyati Group, ${FIRST_SALARY_PERCENT}% of your first salary is payable after joining, and the ₹${REGISTRATION_FEE} already paid is taken off that amount.` }
+                      { h: "6. Placement Fees", p: `Job applicants pay a registration fee of ₹${REGISTRATION_FEE} when applying. This fee is not refundable, even if you do not get a job. If you get a job through Niyati Group, ${FIRST_SALARY_PERCENT}% of your first salary is payable after joining, and the ₹${REGISTRATION_FEE} already paid is taken off that amount.` }
                     ].map((item, i) => (
                       <div key={i}>
                         <h3 className="font-black text-slate-800 mb-3 text-lg">{item.h}</h3>

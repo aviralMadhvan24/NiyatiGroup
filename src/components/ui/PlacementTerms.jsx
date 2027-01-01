@@ -9,7 +9,8 @@ const PlacementTerms = ({ accepted, onChange, disabled }) => (
   <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-left text-slate-800">
     <h3 className="font-bold text-slate-800 mb-3">What you will pay</h3>
     <ol className="space-y-2 text-sm list-decimal pl-5">
-      <li><strong>{inr(REGISTRATION_FEE)} now</strong>, as the registration fee.</li>
+      <li><strong>{inr(REGISTRATION_FEE)} now</strong>, as the registration fee. It is not
+        refundable, even if you do not get a job.</li>
       <li><strong>{FIRST_SALARY_PERCENT}% of your first salary</strong>, only if you get a job through Niyati Group.
         The {inr(REGISTRATION_FEE)} you already paid is taken off this amount.</li>
     </ol>

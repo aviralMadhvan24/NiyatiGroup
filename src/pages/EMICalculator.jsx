@@ -76,7 +76,7 @@ const EMICalculator = () => {
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-4 pb-20">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-4 pb-20">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <section className="pt-12 pb-12 text-center">
            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto">

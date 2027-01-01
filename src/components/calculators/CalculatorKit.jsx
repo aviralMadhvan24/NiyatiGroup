@@ -109,7 +109,7 @@ export const CalculatorPage = ({
     `Hi Niyati Group, I used your ${calculator} and would like to talk to an expert.`)}`;
 
   return (
-    <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] py-12 md:py-16">
+    <div className="min-h-screen bg-[var(--niyati-bg)] py-12 md:py-16">
       <div className="max-w-6xl mx-auto px-4 md:px-6">
         <header className="mb-8 md:mb-10 max-w-3xl">
           <h1 className="text-3xl md:text-5xl font-bold text-slate-800 mb-3">{title}</h1>

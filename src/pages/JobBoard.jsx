@@ -114,7 +114,7 @@ const JobBoard = () => {
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] py-24 px-4 sm:px-6">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] py-24 px-4 sm:px-6">
       
       <div className="relative z-10 max-w-5xl mx-auto">
         <header className="text-center mb-16">
@@ -133,7 +133,7 @@ const JobBoard = () => {
                 Explore current job openings across our partner network. We help you find the right fit for your skills and career aspirations.
               </p>
               <p className="mt-6 text-sm text-slate-700 max-w-xl mx-auto bg-amber-50 border border-amber-200 rounded-2xl px-5 py-3">
-                <strong>Fee to apply: ₹{REGISTRATION_FEE}.</strong> If you get the job, {FIRST_SALARY_PERCENT}% of your
+                <strong>Fee to apply: ₹{REGISTRATION_FEE}, not refundable.</strong> If you get the job, {FIRST_SALARY_PERCENT}% of your
                 first salary is also due, less the ₹{REGISTRATION_FEE} already paid.
               </p>
            </motion.div>

@@ -66,7 +66,7 @@ const AdminCalculatorLeads = () => {
 
   const control = 'px-4 py-3 bg-white border border-slate-200 rounded-xl font-medium';
   return (
-    <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] py-12">
+    <div className="min-h-screen bg-[var(--niyati-bg)] py-12">
       <div className="max-w-5xl mx-auto px-4 md:px-6">
         <h1 className="text-3xl md:text-4xl font-bold text-slate-800 mb-2">Calculator users</h1>
         <p className="text-slate-500 mb-8">Who used which calculator, newest first.</p>

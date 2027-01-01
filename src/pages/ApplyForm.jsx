@@ -123,7 +123,7 @@ const ApplyForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] pt-24 pb-20 flex items-center justify-center px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 flex items-center justify-center px-4">
       
       <div className="w-full max-w-lg relative z-10">
         <header className="text-center mb-10">
@@ -272,7 +272,7 @@ const ApplyForm = () => {
               </div>
 
               <p className="text-slate-700 text-sm mb-4">
-                After you join a job through us, {FIRST_SALARY_PERCENT}% of your first salary is due, less this {inr(REGISTRATION_FEE)}.
+                This fee is not refundable. After you join a job through us, {FIRST_SALARY_PERCENT}% of your first salary is due, less this {inr(REGISTRATION_FEE)}.
               </p>
               <p className="text-slate-800 text-sm font-bold mb-4 break-all">UPI ID: {UPI_ID}</p>
 

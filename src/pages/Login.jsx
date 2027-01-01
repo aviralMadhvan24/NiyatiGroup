@@ -29,7 +29,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen niyati-bg-pattern bg-[var(--niyati-bg)] flex items-center justify-center px-4 pt-16">
+    <div className="min-h-screen bg-[var(--niyati-bg)] flex items-center justify-center px-4 pt-16">
       
       {/* Dynamic Background Blobs */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
