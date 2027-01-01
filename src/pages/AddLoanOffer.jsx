@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiDollarSign, FiPlusCircle, FiCheckCircle, FiInfo } from 'react-icons/fi';
+import { FiPlusCircle, FiCheckCircle, FiInfo } from 'react-icons/fi';
+import { FaRupeeSign } from 'react-icons/fa';
 
 const AddLoanOffer = () => {
   const [formData, setFormData] = useState({
@@ -51,7 +52,7 @@ const AddLoanOffer = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20 px-4">
       <div className="max-w-3xl mx-auto relative z-10">
         <header className="text-center mb-12">
            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
@@ -59,7 +60,7 @@ const AddLoanOffer = () => {
                 <FiPlusCircle className="mr-2" />
                 Product Configuration
               </div>
-              <h1 className="text-4xl font-black text-slate-800 mb-4">Create <span className="text-teal-600">Loan Product</span></h1>
+              <h1 className="text-4xl font-black text-slate-800 mb-4">Create <span className="text-gold-600">Loan Product</span></h1>
            </motion.div>
         </header>
 
@@ -72,7 +73,7 @@ const AddLoanOffer = () => {
             <div className="space-y-2">
               <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Loan Title</label>
               <div className="relative">
-                 <FiDollarSign className="absolute top-4 left-4 text-teal-600" />
+                 <FaRupeeSign className="absolute top-4 left-4 text-teal-600" />
                  <input
                    type="text"
                    name="title"

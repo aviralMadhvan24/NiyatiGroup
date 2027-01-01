@@ -3,7 +3,8 @@ import { useLocation } from "react-router-dom";
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { motion } from "framer-motion";
-import { FiDollarSign, FiArrowRight, FiShield, FiCheck } from "react-icons/fi";
+import { FiArrowRight, FiShield, FiCheck } from "react-icons/fi";
+import { FaRupeeSign } from 'react-icons/fa';
 
 const LoanApplyForm = () => {
   const location = useLocation();
@@ -63,17 +64,17 @@ const LoanApplyForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 flex items-center justify-center px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20 flex items-center justify-center px-4">
       
       <div className="w-full max-w-4xl relative z-10">
         <header className="text-center mb-12">
            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
               <div className="inline-flex items-center px-4 py-2 mb-6 font-bold rounded-full text-teal-700 bg-white border border-teal-100 shadow-sm">
-                <FiDollarSign className="mr-2" />
+                <FaRupeeSign className="mr-2" />
                 Financial Application
               </div>
               <h1 className="text-4xl md:text-5xl font-black text-slate-800 mb-6">
-                Apply for your <span className="text-teal-600">Loan</span>
+                Apply for your <span className="text-gold-600">Loan</span>
               </h1>
               <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">
                 Provide your details below and our financial advisors will contact you with the best available offers.

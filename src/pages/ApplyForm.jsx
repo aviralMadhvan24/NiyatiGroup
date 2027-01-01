@@ -123,7 +123,7 @@ const ApplyForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 flex items-center justify-center px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20 flex items-center justify-center px-4">
       
       <div className="w-full max-w-lg relative z-10">
         <header className="text-center mb-10">
@@ -133,7 +133,7 @@ const ApplyForm = () => {
            </div>
            <h1 className="text-3xl md:text-4xl font-black text-slate-800 leading-tight">
              Applying for <br />
-             <span className="text-teal-600">{jobTitle || "Featured Position"}</span>
+             <span className="text-gold-600">{jobTitle || "Featured Position"}</span>
            </h1>
         </header>
 

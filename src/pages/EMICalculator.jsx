@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiDollarSign, FiCalendar, FiTrendingUp, FiRefreshCw, FiArrowRight } from 'react-icons/fi';
+import { FiCalendar, FiTrendingUp, FiRefreshCw, FiArrowRight } from 'react-icons/fi';
+import { FaRupeeSign } from 'react-icons/fa';
 import { LuCalculator } from 'react-icons/lu';
 import { useAuth } from '../context/AuthContext';
-import { saveLead } from '../lib/leads';
+import { customerRecord, saveLead } from '../lib/leads';
 import { emiFor } from '../lib/loan';
 import { inr, isPhone } from '../lib/format';
 import { ResultActions } from '../components/calculators/CalculatorKit';
@@ -29,13 +30,14 @@ const EMICalculator = () => {
   const { user } = useAuth();
   const [name, setName] = useState(user?.displayName || '');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState(user?.email || '');
 
   const { min, max } = RATE_LIMITS[loanType];
   const rate = parseFloat(interestRate);
   const rateValid = rate >= min && rate <= max;
 
   const years = parseFloat(tenure);
-  const canCalculate = rateValid && parseFloat(principal) > 0 && years >= 0.25 && years <= 40 && name.trim() && isPhone(phone);
+  const canCalculate = rateValid && parseFloat(principal) > 0 && years >= 0.25 && years <= 40 && name.trim() && isPhone(phone) && (!email || /^\S+@\S+\.\S+$/.test(email));
 
   const calculateEMI = () => {
     if (!canCalculate) return;
@@ -66,9 +68,13 @@ const EMICalculator = () => {
       ['Loan', LOAN_NAMES[loanType]], ['Loan amount', inr(p)], ['Interest rate', `${rate}%`], ['Period', `${n} months`],
       ['Total interest', inr(totalInterest)], ['Total payment', inr(totalPayment)],
     ];
+    const reference = saveLead({
+      calculator: 'Loan EMI Calculator', name, phone, email,
+      details: { loanType: LOAN_NAMES[loanType], amount: p, rate, years, emi: Math.round(emi) },
+    });
     const yearEnds = amortization.filter(({ month }) => month % 12 === 0 || month === n);
     const report = {
-      calculator: 'Loan EMI Calculator', person: name.trim(), headlineLabel: 'Monthly EMI', headline: inr(emi), rows, notes: DISCLAIMER,
+      calculator: 'Loan EMI Calculator', customer: customerRecord({ name, phone, email, reference }), headlineLabel: 'Monthly EMI', headline: inr(emi), rows, notes: DISCLAIMER,
       sections: [
         { heading: 'Your loan', rows: [...rows, ['Monthly EMI', inr(emi), true]] },
         { heading: 'Loan left to pay', rows: yearEnds.map(({ month, balance: left }) => [`After ${month} months`, inr(left)]) },
@@ -76,10 +82,6 @@ const EMICalculator = () => {
     };
     setEmiResult({ principal: p, emi, totalPayment, totalInterest, amortization, report });
     
-    saveLead({
-      calculator: 'Loan EMI Calculator', name, phone, email: user?.email,
-      details: { loanType: LOAN_NAMES[loanType], amount: p, rate, years, emi: Math.round(emi) },
-    });
   };
 
   const resetCalculator = () => {
@@ -99,7 +101,7 @@ const EMICalculator = () => {
                 <LuCalculator className="mr-2" />
                 EMI Calculator
               </motion.div>
-              <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">Plan Your <span className="text-teal-600">Finances</span></h1>
+              <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">Plan Your <span className="text-gold-600">Finances</span></h1>
               <p className="text-lg text-slate-500 font-medium">Calculate your monthly EMI and view complete amortization schedule for any loan type.</p>
            </motion.div>
         </section>
@@ -136,6 +138,18 @@ const EMICalculator = () => {
                          placeholder="98765 43210" 
                        />
                        {phone && !isPhone(phone) && <p className="text-xs text-red-600 mt-1">Enter a 10-digit mobile number</p>}
+                    </div>
+                    <div className="sm:col-span-2">
+                       <label htmlFor="emi-email" className="block text-slate-700 font-bold mb-2 text-sm ml-1">Email (optional, printed on your PDF)</label>
+                       <input
+                         id="emi-email"
+                         type="email"
+                         value={email}
+                         onChange={e => setEmail(e.target.value)}
+                         maxLength="200"
+                         className="w-full px-4 py-3 bg-white border border-slate-100 rounded-xl focus:ring-2 focus:ring-teal-500 font-medium"
+                         placeholder="name@example.com"
+                       />
                     </div>
                  </div>
 
@@ -235,7 +249,7 @@ const EMICalculator = () => {
                                 <p className="text-3xl font-black text-white">₹{emiResult.emi.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</p>
                              </div>
                              <div className="bg-teal-500/20 p-3 rounded-xl border border-white/10">
-                                <FiDollarSign className="text-xl text-teal-300" />
+                                <FaRupeeSign className="text-xl text-teal-300" />
                              </div>
                           </div>
 
@@ -322,7 +336,7 @@ const EMICalculator = () => {
         <div className="max-w-4xl mx-auto mt-20 text-center">
            <div className="bg-white/50 p-6 rounded-3xl border border-teal-100 inline-block">
               <p className="text-xs text-slate-400 leading-relaxed max-w-2xl mx-auto font-medium italic">
-                <strong>Disclaimer:</strong> The EMI calculator is for illustrative purposes only. Actual interest rates, processing fees, and other charges may vary based on bank policies and individual credit profiles. Your name, number and the figures you enter are saved so our team can contact you about this.
+                <strong>Disclaimer:</strong> The EMI calculator is for illustrative purposes only. Actual interest rates, processing fees, and other charges may vary based on bank policies and individual credit profiles. Your name, number, email and the figures you enter are saved so our team can contact you about this.
               </p>
            </div>
         </div>

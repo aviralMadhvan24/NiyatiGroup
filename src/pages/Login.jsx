@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FiInfo, FiArrowRight } from 'react-icons/fi';
+import logoFull from '../assets/niyati-logo-full.webp';
 import { FcGoogle } from 'react-icons/fc';
 
 const Login = () => {
@@ -56,11 +57,11 @@ const Login = () => {
                 whileHover={{ rotate: 10 }}
                 className="bg-white p-5 rounded-[2rem] shadow-2xl shadow-teal-900/10 border border-white"
               >
-                 <img src="/logo3.png" alt="Niyati Logo" className="w-20 h-20" />
+                 <img src={logoFull} alt="Niyati Group" className="w-44 h-auto" />
               </motion.div>
            </div>
-           <h1 className="text-4xl font-black text-slate-800 tracking-tight">Admin Access</h1>
-           <p className="text-slate-500 font-bold mt-3 uppercase tracking-widest text-xs">Niyati Group Dashboard</p>
+           <h1 className="text-4xl font-black text-slate-800 tracking-tight">Welcome</h1>
+           <p className="text-slate-500 font-bold mt-3 uppercase tracking-widest text-xs">Sign in to continue</p>
         </div>
 
         <motion.div
@@ -80,7 +81,7 @@ const Login = () => {
            <div className="space-y-8">
               <div className="text-center">
                  <p className="text-slate-600 font-medium leading-relaxed mb-8">
-                    To maintain security, administrative access is restricted to authorized Google accounts only.
+                    Use your Google account to see our services, apply for jobs and contact us.
                  </p>
               </div>
 

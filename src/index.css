@@ -4,45 +4,51 @@
 @theme {
   --color-slate-950: #000000;
   --color-slate-900: #020617;
-  --color-slate-800: #020617;
-  --color-slate-700: #0f172a;
-  --color-slate-500: #0f172a;
+  --color-slate-800: #082548;
+  --color-slate-700: #1b3350;
+  --color-slate-600: #33475f;
+  --color-slate-500: #33475f;
   --color-slate-400: #1e293b;
   --color-gray-800: #020617;
   --color-gray-600: #0f172a;
   --color-gray-500: #1e293b;
   --color-gray-400: #334155;
+  --color-gold-100: #fdf5df;
+  --color-gold-300: #f3d78c;
+  --color-gold-400: #f0bc3c;
+  --color-gold-500: #dea11b;
+  --color-gold-600: #a87207;
   --color-primary: var(--color-teal-600);
   --color-accent: var(--color-teal-700);
 }
 
 /* ─── NiyatiGroup Consistent Theme Tokens ─── */
 :root {
-  --niyati-bg: #f6f5f3;
-  --niyati-bg-alt: #ebe9e5;
-  --niyati-card-deep: #1b1c20;
+  --niyati-bg: #f4f8fc;
+  --niyati-bg-alt: #e6eef7;
+  --niyati-card-deep: #061b36;
   --niyati-navy: #0f172a;
-  --niyati-heading: #000000;
+  --niyati-heading: #082548;
   --niyati-text: #020617;
   --niyati-text-muted: #1e293b;
 }
 
-/* ─── Brand colours: charcoal and burgundy ───
+/* ─── Brand colours: navy and gold, taken from the Niyati Group logo ───
    Pages use the teal-* class names; these values decide what they look like.
-   500-800 burgundy (buttons, links), 900-950 charcoal (footer, icons),
-   50-400 pale tints (light panels, and text on dark cards). */
+   500-950 navy (buttons, cards, footer), 300-400 gold (text and icons on navy),
+   50-200 pale blue (light panels). */
 :root {
-  --color-teal-50: #faf6f5;
-  --color-teal-100: #efe7e5;
-  --color-teal-200: #ddcfcc;
-  --color-teal-300: #ecc8bf;
-  --color-teal-400: #d99f97;
-  --color-teal-500: #a23a50;
-  --color-teal-600: #7d2238;
-  --color-teal-700: #681b2e;
-  --color-teal-800: #4f1523;
-  --color-teal-900: #24262b;
-  --color-teal-950: #17181c;
+  --color-teal-50: #f2f6fb;
+  --color-teal-100: #dfe8f3;
+  --color-teal-200: #c3d3e6;
+  --color-teal-300: #f3c95c;
+  --color-teal-400: #e3ab2c;
+  --color-teal-500: #1f5c9e;
+  --color-teal-600: #0d3f78;
+  --color-teal-700: #0a2f5c;
+  --color-teal-800: #082548;
+  --color-teal-900: #061b36;
+  --color-teal-950: #041226;
 }
 
 html {
@@ -114,14 +120,14 @@ input, select, textarea {
 
 /* ─── Consistent Card Styling ─── */
 .niyati-card {
-  background: linear-gradient(135deg, #34373e 0%, #24262b 100%);
-  border: 1px solid #3f424a;
+  background: linear-gradient(135deg, #0d3f78 0%, #061b36 100%);
+  border: 1px solid #1b4a80;
   border-radius: 1.5rem;
-  box-shadow: 0 16px 40px -16px rgba(23, 24, 28, 0.35);
+  box-shadow: 0 16px 40px -16px rgba(6, 27, 54, 0.4);
 }
 
 .niyati-card-dark {
-  background: linear-gradient(160deg, #34373e 0%, var(--niyati-card-deep) 100%);
+  background: linear-gradient(160deg, #0d3f78 0%, var(--niyati-card-deep) 100%);
   color: white;
   border-radius: 1.5rem;
 }

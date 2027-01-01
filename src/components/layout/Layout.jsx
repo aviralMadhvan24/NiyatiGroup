@@ -15,7 +15,7 @@ const Layout = ({ children }) => {
   return (
   <div className="relative bg-[var(--niyati-bg)] min-h-screen overflow-hidden">
     <Navbar />
-    <main className="pt-16">{children}</main>
+    <main className="pt-[76px] xl:pt-[112px]">{children}</main>
     <Footer />
     <WhatsAppButton />
     <ScrollToTop />

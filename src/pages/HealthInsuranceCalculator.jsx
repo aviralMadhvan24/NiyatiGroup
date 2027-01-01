@@ -35,7 +35,7 @@ const HealthInsuranceCalculator = () => {
     ];
     return {
       headlineLabel: 'Approximate yearly premium', headline: range, rows,
-      sections: [{ heading: 'Your plan', rows: [...rows, ['Approximate yearly premium', range, true]] }],
+      sections: [{ heading: 'Your plan', rows: [...rows, ['Ages', ages.join(', ')], ['City', city === 'metro' ? 'Metro' : 'Bareilly or another city'], ['Approximate yearly premium', range, true]] }],
       note: 'Approximate only. The insurer sets the final premium.',
       // Health answers are deliberately not saved with the lead.
       details: { plan: isFamily ? 'Family' : 'Individual', people, ages: ages.join(', '), cover: coverName(Number(cover)), estimate: range },

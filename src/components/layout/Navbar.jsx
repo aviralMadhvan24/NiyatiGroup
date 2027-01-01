@@ -7,6 +7,8 @@ import {
 import { useNavigate, NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { ADMIN_EMAIL } from '../../config/admin';
+import { EMAIL, PHONES, SERVICES, TAGLINE } from '../../config/site';
+import logo from '../../assets/niyati-logo-horizontal.webp';
 
 const Navbar = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -22,7 +24,7 @@ const Navbar = () => {
   const isAdmin = user && user.email === ADMIN_EMAIL;
 
   const protectedRoutes = [
-    '/tax', '/loans', '/recruitment', '/faq', '/contact', '/jobpost', '/addloan'
+    '/tax', '/loans', '/investment', '/recruitment', '/faq', '/contact', '/jobpost', '/addloan'
   ];
 
   useEffect(() => {
@@ -71,11 +73,7 @@ const Navbar = () => {
       name: 'Services', 
       path: '/services', 
       icon: <FiServer />,
-      subLinks: [
-        { name: 'Taxes', path: '/tax' },
-        { name: 'Loan Assistance', path: '/loans' },
-        { name: 'Job Recruitment', path: '/recruitment' },
-      ]
+      subLinks: SERVICES
     },
     {
       name: 'Calculators',
@@ -108,32 +106,31 @@ const Navbar = () => {
 
   return (
     <>
-      <nav ref={navRef} className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-white/95 backdrop-blur-md shadow-lg shadow-teal-900/5 py-2' 
-          : 'bg-white/80 backdrop-blur-sm py-4'
-      }`}>
-        <div className="container mx-auto px-4 sm:px-6">
+      <nav ref={navRef} className={`fixed w-full z-50 bg-white border-b-2 border-gold-500 transition-shadow ${scrolled ? 'shadow-lg shadow-teal-900/10' : ''}`}>
+        <div className="hidden xl:block bg-teal-700 text-white text-sm">
+          <div className="container mx-auto px-6 h-9 flex items-center justify-between">
+            <span className="italic">{TAGLINE}</span>
+            <span className="flex items-center gap-6">
+              {PHONES.map(({ label, href }) => (
+                <a key={href} href={href} className="hover:text-gold-400 flex items-center gap-2"><FiPhone aria-hidden="true" /> {label}</a>
+              ))}
+              <a href={`mailto:${EMAIL}`} className="hover:text-gold-400">{EMAIL}</a>
+            </span>
+          </div>
+        </div>
+        <div className="container mx-auto px-4 sm:px-6 h-[74px] flex flex-col justify-center">
           <div className="flex justify-between items-center">
             {/* Logo */}
             <NavLink 
               to="/" 
-              className="flex items-center space-x-3"
+              className="shrink-0"
               onClick={() => window.scrollTo(0, 0)}
             >
-              <motion.div
-                className="bg-gradient-to-br from-teal-600 to-teal-700 w-10 h-10 rounded-full flex items-center justify-center shadow-md border-2 border-white"
-                whileHover={{ scale: 1.05 }}
-              >
-                <img src="/logo3.png" alt="Logo" className="w-8 h-8" />
-              </motion.div>
-              <span className="text-slate-800 font-bold text-lg">
-                Niyati<span className="text-teal-600">Group</span>
-              </span>
+              <img src={logo} alt="Niyati Group, home" width="1038" height="300" className="h-[58px] w-auto" />
             </NavLink>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1">
+            <div className="hidden xl:flex items-center space-x-1">
               {navLinks.map((link) => (
                 <div key={link.name} className="relative">
                   {link.subLinks ? (
@@ -250,7 +247,7 @@ const Navbar = () => {
             <button
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMenuOpen}
-              className="lg:hidden p-2 rounded-lg text-slate-900 hover:text-teal-700 hover:bg-teal-50 transition-colors"
+              className="xl:hidden p-2 rounded-lg text-slate-900 hover:text-teal-700 hover:bg-teal-50 transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
@@ -262,7 +259,7 @@ const Navbar = () => {
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
-              className="lg:hidden bg-white border-t border-teal-100 shadow-xl overflow-x-hidden overflow-y-auto max-h-[calc(100dvh-3.5rem)]"
+              className="xl:hidden bg-white border-t border-teal-100 shadow-xl overflow-x-hidden overflow-y-auto max-h-[calc(100dvh-76px)]"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}

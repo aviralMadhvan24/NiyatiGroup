@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { db } from '../firebase';
 import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiPhone, FiMail, FiMapPin, FiBriefcase, FiDollarSign, FiTrash2, FiClock, FiCreditCard } from 'react-icons/fi';
+import { FiPhone, FiMail, FiMapPin, FiBriefcase, FiTrash2, FiClock, FiCreditCard } from 'react-icons/fi';
+import { FaRupeeSign } from 'react-icons/fa';
 
 
 const AdminLoanApplications = () => {
@@ -50,11 +51,11 @@ const AdminLoanApplications = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20 px-4">
       <div className="container mx-auto max-w-5xl relative z-10">
         <header className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-             <h1 className="text-4xl font-black text-slate-800 mb-2">Loan <span className="text-teal-600">Requests</span></h1>
+             <h1 className="text-4xl font-black text-slate-800 mb-2">Loan <span className="text-gold-600">Requests</span></h1>
              <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">
                 {applications.length} Finance application{applications.length !== 1 ? 's' : ''} to process
              </p>
@@ -86,7 +87,7 @@ const AdminLoanApplications = () => {
                   className="bg-white p-8 md:p-10 rounded-[3rem] shadow-2xl shadow-teal-900/5 border border-teal-50 relative overflow-hidden group"
                 >
                   <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.05] transition-opacity">
-                     <FiDollarSign className="text-9xl -mr-10 -mt-10" />
+                     <FaRupeeSign className="text-9xl -mr-10 -mt-10" />
                   </div>
 
                   <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -122,7 +123,7 @@ const AdminLoanApplications = () => {
                           </div>
                           <div className="space-y-1">
                              <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                                <FiDollarSign /> Amount
+                                <FaRupeeSign /> Amount
                              </p>
                              <p className="text-sm font-bold text-slate-800">₹{parseFloat(app.loanAmount).toLocaleString('en-IN')}</p>
                           </div>

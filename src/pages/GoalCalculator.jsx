@@ -29,6 +29,10 @@ const GoalCalculator = () => {
         ['Or invest once, today', inr(r.oneTime)],
       ],
       note: r.gap ? undefined : 'Your current savings could already be enough for this goal.',
+      inputs: [
+        ['Years', String(input.years)], ['Expected return', `${input.rate}% a year`],
+        ['Yearly price rise', `${input.inflation}%`], ['Already saved', inr(input.saved)],
+      ],
       details: { target: input.target, years: input.years, rate: input.rate, monthlySip: Math.round(r.monthly) },
     };
   };

@@ -32,6 +32,7 @@ const AdminGenericApplications = lazy(() => import('./pages/AdminGenericApplicat
 const Calculators = lazy(() => import('./pages/Calculators.jsx'));
 const InvestmentCalculator = lazy(() => import('./pages/InvestmentCalculator.jsx'));
 const HealthInsuranceCalculator = lazy(() => import('./pages/HealthInsuranceCalculator.jsx'));
+const InvestmentServices = lazy(() => import('./pages/InvestmentServices.jsx'));
 const GstCalculator = lazy(() => import('./pages/GstCalculator.jsx'));
 const LoanEligibilityCalculator = lazy(() => import('./pages/LoanEligibilityCalculator.jsx'));
 const HraCalculator = lazy(() => import('./pages/HraCalculator.jsx'));
@@ -67,6 +68,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/recruitment" element={<ProtectedRoute><RecruitmentServices /></ProtectedRoute>} />
             <Route path="/loans" element={<ProtectedRoute><LoanServices /></ProtectedRoute>} />
+            <Route path="/investment" element={<ProtectedRoute><InvestmentServices /></ProtectedRoute>} />
             <Route path="/services" element={<ProtectedRoute><Services /></ProtectedRoute>} />
             <Route path="/faq" element={<ProtectedRoute><Faq /></ProtectedRoute>} />
             <Route path="/contact" element={<ProtectedRoute><Contact /></ProtectedRoute>} />

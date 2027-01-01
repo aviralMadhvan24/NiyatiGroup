@@ -11,11 +11,12 @@ import {
   X,
   Clock
 } from 'lucide-react';
+import { EMAIL, OFFICES, PHONES, SOCIALS } from '../../config/site';
 
-const SOCIALS = [
-  { name: 'Facebook', icon: <Facebook className="w-4 h-4" />, url: 'https://www.facebook.com/profile.php?id=61578598741738' },
-  { name: 'X (Twitter)', icon: <Twitter className="w-4 h-4" />, url: 'https://x.com/GroupNiyat95176' },
-  { name: 'Instagram', icon: <Instagram className="w-4 h-4" />, url: 'https://www.instagram.com/niyatigroup1/?hl=en' },
+const SOCIAL_LINKS = [
+  { name: 'Facebook', icon: <Facebook className="w-5 h-5" />, url: SOCIALS.facebook },
+  { name: 'X (Twitter)', icon: <Twitter className="w-5 h-5" />, url: SOCIALS.twitter },
+  { name: 'Instagram', icon: <Instagram className="w-5 h-5" />, url: SOCIALS.instagram },
 ];
 
 const ContactForm = () => {
@@ -116,6 +117,7 @@ const ContactForm = () => {
               <option value="gst">GST Registration & Filing</option>
               <option value="audit">Tax Audit</option>
               <option value="loans">Loan Assistance</option>
+              <option value="investment">Investment Services</option>
               <option value="recruitment">Job Recruitment</option>
               <option value="other">Other Services</option>
             </select>
@@ -149,9 +151,6 @@ const ContactForm = () => {
 
       {/* Info Section - Dark Teal Side matching the card theme */}
       <div className="niyati-card-dark p-8 md:p-12 lg:p-16 text-white flex flex-col justify-between relative overflow-hidden">
-        <div className="absolute top-0 right-0 p-10 opacity-5 -mr-20 -mt-20">
-           <img src="/logo3.png" alt="" className="w-80 h-80" />
-        </div>
         
         <div className="relative z-10 space-y-10">
           <div>
@@ -165,9 +164,10 @@ const ContactForm = () => {
                 <MapPin className="w-5 h-5 text-teal-300" />
               </div>
               <div className="text-sm">
-                 <p className="font-bold">Address</p>
-                 <p className="text-teal-50/70">Rajni Niwas, 616, Ganesh Nagar,<br />Bareilly, Uttar Pradesh 243001</p>
-                 <a href="https://www.google.com/maps/search/?api=1&query=Niyati+Tax+%26+Financial+Services+Bareilly" target="_blank" rel="noopener noreferrer" className="text-teal-300 text-xs font-bold hover:underline mt-1 inline-block">View on Maps</a>
+                 <p className="font-bold">Offices</p>
+                 {OFFICES.map(({ name, lines }) => (
+                   <p key={name} className="text-teal-100 mb-3"><strong>{name}</strong><br />{lines[0]}<br />{lines[1]}</p>
+                 ))}
               </div>
             </div>
 
@@ -177,7 +177,7 @@ const ContactForm = () => {
               </div>
               <div className="text-sm">
                  <p className="font-bold">Phone</p>
-                 <p className="text-teal-50/70">9997070599, 7060439854</p>
+                 {PHONES.map(({ label, href }) => <a key={href} href={href} className="block text-teal-100 hover:underline">{label}</a>)}
               </div>
             </div>
 
@@ -187,7 +187,7 @@ const ContactForm = () => {
               </div>
               <div className="text-sm">
                  <p className="font-bold">Email</p>
-                 <p className="text-teal-50/70">niyatigroup1@gmail.com</p>
+                 <a href={`mailto:${EMAIL}`} className="text-teal-100 hover:underline break-all">{EMAIL}</a>
               </div>
             </div>
 
@@ -205,15 +205,15 @@ const ContactForm = () => {
 
           {/* Social Icons */}
           <div className="flex gap-4">
-            {SOCIALS.map(({ name, icon, url }) => (
+            {SOCIAL_LINKS.map(({ name, icon, url }) => (
               <motion.a 
                 key={name}
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={name}
-                whileHover={{ y: -3, backgroundColor: 'rgba(255,255,255,0.2)' }}
-                className="w-10 h-10 bg-white/5 rounded-xl border border-white/10 flex items-center justify-center transition-colors"
+                whileHover={{ y: -3, backgroundColor: 'var(--color-gold-400)' }}
+                className="w-11 h-11 bg-gold-500 text-teal-950 rounded-full flex items-center justify-center transition-colors"
               >
                 {icon}
               </motion.a>

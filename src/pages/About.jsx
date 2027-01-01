@@ -6,7 +6,7 @@ import { FiCheckCircle } from 'react-icons/fi';
 
 const About = () => {
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-16">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-16">
       
       <div className="relative z-10">
         {/* Header Section */}
@@ -36,7 +36,7 @@ const About = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
             >
-              Our <span className="text-teal-600">Journey</span> of Excellence
+              Our <span className="text-gold-600">Journey</span> of Excellence
             </motion.h1>
 
             <motion.p
@@ -45,7 +45,7 @@ const About = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
             >
-              At NiyatiGroup, we specialize in Tax Consultancy, Loan Assistance and Job Recruitment, delivering expert solutions tailored to each client's needs since 2019.
+              At NiyatiGroup, we specialize in Taxation & Compliance, Loans, Investment and Job Recruitment, delivering expert solutions tailored to each client's needs since 2019.
             </motion.p>
           </motion.div>
         </section>
@@ -58,9 +58,6 @@ const About = () => {
             transition={{ delay: 0.4, duration: 0.5 }}
             className="niyati-card-dark p-8 md:p-12 shadow-2xl relative overflow-hidden"
           >
-             <div className="absolute top-0 right-0 p-10 opacity-5">
-                <img src="/logo3.png" alt="" className="w-64 h-64" />
-             </div>
              <div className="relative z-10 text-white">
                 <AboutSection />
              </div>
@@ -71,9 +68,9 @@ const About = () => {
         <section className="container mx-auto px-4 sm:px-6 py-12">
           <div className="text-center mb-12">
              <h2 className="text-3xl font-bold text-slate-800 mb-4">
-               Our Core <span className="text-teal-600">Values</span>
+               Our Core <span className="text-gold-600">Values</span>
              </h2>
-             <div className="w-16 h-1 bg-teal-600 mx-auto rounded-full"></div>
+             <div className="w-16 h-1 bg-gold-500 mx-auto rounded-full"></div>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -126,25 +123,25 @@ const About = () => {
             <div className="relative z-10">
               <h2 className="text-3xl font-bold text-white mb-4">Ready to Partner with Us?</h2>
               <p className="text-lg text-teal-50/80 max-w-3xl mx-auto mb-10 leading-relaxed font-medium">
-                Whether you need expert tax solutions or strategic recruitment services, NiyatiGroup is here to help drive your success.
+                Whether you need help with tax, a loan, an investment or a job, Niyati Group is here to help drive your success.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link to="/contact">
                   <motion.button
-                    whileHover={{ scale: 1.05, backgroundColor: '#0f172a' }}
+                    whileHover={{ scale: 1.05, backgroundColor: 'var(--color-gold-400)' }}
                     whileTap={{ scale: 0.95 }}
-                    className="px-10 py-4 bg-slate-900 text-white rounded-xl font-bold shadow-2xl transition-all"
+                    className="px-10 py-4 bg-gold-500 text-teal-950 rounded-xl font-bold shadow-2xl transition-all"
                   >
                     Contact Us
                   </motion.button>
                 </Link>
-                <Link to="/recruitment">
+                <Link to="/services">
                   <motion.button
                     whileHover={{ scale: 1.05, backgroundColor: '#ffffff', color: 'var(--color-teal-600)' }}
                     whileTap={{ scale: 0.95 }}
                     className="px-10 py-4 bg-white text-teal-600 rounded-xl font-bold shadow-2xl transition-all"
                   >
-                    Explore Recruitment
+                    See Our Services
                   </motion.button>
                 </Link>
               </div>

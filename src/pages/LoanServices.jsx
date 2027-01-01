@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiDollarSign, FiHome, FiCreditCard, FiArrowRight, FiUsers } from 'react-icons/fi';
+import { FiHome, FiCreditCard, FiArrowRight, FiUsers } from 'react-icons/fi';
+import { FaRupeeSign } from 'react-icons/fa';
 import { LuCalculator } from 'react-icons/lu';
 
 const LoanServices = () => {
@@ -40,7 +41,7 @@ const LoanServices = () => {
     {
       id: 2,
       title: 'Business Loans',
-      icon: <FiDollarSign className="text-2xl" />,
+      icon: <FaRupeeSign className="text-2xl" />,
       description: 'Tailored financing solutions to help your business grow and thrive.',
       whatsappLink: 'https://wa.me/919997070599?text=Hi%20NiyatiGroup,%20I%20am%20interested%20in%20Business%20Loans',
     },
@@ -61,11 +62,11 @@ const LoanServices = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20">
       
       <div className="relative z-10">
         {/* Hero Section */}
-        <section className="pt-20 pb-20 text-center px-4">
+        <section className="pt-8 pb-14 text-center px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto">
              <motion.div className="inline-flex items-center px-4 py-2 mb-6 font-bold rounded-full text-teal-700 bg-teal-50 border border-teal-100 shadow-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                 <span className="relative flex h-3 w-3 mr-2">
@@ -76,7 +77,7 @@ const LoanServices = () => {
               </motion.div>
               
             <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6">
-              Loan <span className="text-teal-600">Services</span>
+              Loan <span className="text-gold-600">Services</span>
             </h1>
             <p className="text-lg text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
               Tailored financial solutions for your personal and business needs, powered by trusted banking partnerships.
@@ -126,8 +127,8 @@ const LoanServices = () => {
         <section className="py-24">
           <div className="container mx-auto px-4 md:px-6">
              <div className="text-center mb-16">
-                <h2 className="text-3xl font-bold text-slate-800">Available <span className="text-teal-600">Loan Products</span></h2>
-                <div className="w-16 h-1 bg-teal-600 mx-auto mt-4 rounded-full"></div>
+                <h2 className="text-3xl font-bold text-slate-800">Available <span className="text-gold-600">Loan Products</span></h2>
+                <div className="w-16 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
              </div>
              
              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -182,7 +183,7 @@ const LoanServices = () => {
                        </motion.button>
                     </Link>
                     <Link to="/loans/calculate">
-                       <motion.button whileHover={{ scale: 1.05, bg: '#0f172a' }} whileTap={{ scale: 0.95 }} className="px-10 py-4 bg-slate-900 text-white rounded-xl font-bold shadow-2xl transition-all">
+                       <motion.button whileHover={{ scale: 1.05, backgroundColor: 'var(--color-gold-400)' }} whileTap={{ scale: 0.95 }} className="px-10 py-4 bg-gold-500 text-teal-950 rounded-xl font-bold shadow-2xl transition-all">
                           Calculate EMI
                        </motion.button>
                     </Link>

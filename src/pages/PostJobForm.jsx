@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiBriefcase, FiMapPin, FiClock, FiDollarSign, FiPlusCircle, FiCheckCircle, FiLink } from 'react-icons/fi';
+import { FiBriefcase, FiMapPin, FiClock, FiPlusCircle, FiCheckCircle, FiLink } from 'react-icons/fi';
+import { FaRupeeSign } from 'react-icons/fa';
 
 const PostJobForm = () => {
   const [form, setForm] = useState({
@@ -79,7 +80,7 @@ const PostJobForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20 px-4">
       <div className="max-w-4xl mx-auto relative z-10">
         <header className="text-center mb-12">
            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
@@ -87,7 +88,7 @@ const PostJobForm = () => {
                 <FiPlusCircle className="mr-2" />
                 Recruitment Dashboard
               </div>
-              <h1 className="text-4xl font-black text-slate-800 mb-4">Post a <span className="text-teal-600">New Opening</span></h1>
+              <h1 className="text-4xl font-black text-slate-800 mb-4">Post a <span className="text-gold-600">New Opening</span></h1>
            </motion.div>
         </header>
 
@@ -149,13 +150,13 @@ const PostJobForm = () => {
                </div>
                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
                   <div className="relative">
-                     <FiDollarSign className="absolute top-4 left-4 text-teal-600" />
+                     <FaRupeeSign className="absolute top-4 left-4 text-teal-600" />
                      <input type="number" name="minSalary" value={form.minSalary} onChange={handleChange} placeholder="e.g. 3.5" className="w-full pl-11 pr-4 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-teal-500 font-bold text-slate-900" required />
                      <span className="absolute right-4 top-4 text-[10px] font-black text-slate-300 uppercase">Min Cost</span>
                   </div>
                   {form.showAsRange && (
                      <div className="relative">
-                        <FiDollarSign className="absolute top-4 left-4 text-teal-600" />
+                        <FaRupeeSign className="absolute top-4 left-4 text-teal-600" />
                         <input type="number" name="maxSalary" value={form.maxSalary} onChange={handleChange} placeholder="e.g. 5.5" className="w-full pl-11 pr-4 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-teal-500 font-bold text-slate-900" required />
                         <span className="absolute right-4 top-4 text-[10px] font-black text-slate-300 uppercase">Max Cost</span>
                      </div>

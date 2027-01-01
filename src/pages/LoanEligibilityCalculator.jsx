@@ -47,6 +47,10 @@ const LoanEligibilityCalculator = () => {
       note: cappedByProperty
         ? 'Limited by the property price: banks can lend only 75% to 90% of it.'
         : 'This lets all your EMIs together take half of your income. Stricter banks allow about 40%.',
+      inputs: [
+        ['Monthly income', inr(num(income))], ['Current EMIs, a month', inr(num(existingEmi))],
+        ...(type === 'home' && num(propertyValue) ? [['Property price', inr(num(propertyValue))]] : []),
+      ],
       details: { loanType: LOANS[type].name, monthlyIncome: num(income), rate: num(rate), years: num(years), eligible: high.loan },
     };
   };

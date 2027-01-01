@@ -120,7 +120,7 @@ const GenericApplyForm = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-24 pb-20 px-4">
+    <div className="relative min-h-screen bg-[var(--niyati-bg)] pt-8 pb-20 px-4">
       
       <div className="max-w-4xl mx-auto relative z-10">
         <header className="text-center mb-12">
@@ -130,7 +130,7 @@ const GenericApplyForm = () => {
                 Talent Pool Submission
               </div>
               <h1 className="text-4xl md:text-5xl font-black text-slate-800 mb-6">
-                Connect for <span className="text-teal-600">Future</span> Roles
+                Connect for <span className="text-gold-600">Future</span> Roles
               </h1>
               <p className="text-lg text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">
                 Submit your profile to our recruitment database. We'll reach out when a position matches your expertise.
