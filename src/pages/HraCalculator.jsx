@@ -24,6 +24,10 @@ const HraCalculator = () => {
       note: r.exempt
         ? 'The lowest of the first three figures is tax-free. Enter it as "HRA exemption" in our income tax calculator.'
         : 'Nothing is tax-free, because your rent is not more than 10% of your salary.',
+      inputs: [
+        ['Basic salary + DA, a month', inr(num(salary))], ['HRA received, a month', inr(num(hra))],
+        ['Rent paid, a month', inr(num(rent))], ['City', bigCity ? city : 'Bareilly or another city'],
+      ],
       details: { hra: r.received, rent: num(rent) * 12, city, exempt: Math.round(r.exempt) },
     };
   };

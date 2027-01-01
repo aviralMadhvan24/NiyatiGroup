@@ -5,6 +5,7 @@ import { db } from '../firebase';
 import { LEADS_COLLECTION } from '../lib/leads';
 
 const LABELS = {
+  ref: 'Ref',
   type: 'Type', income: 'Income', betterRegime: 'Better regime', tax: 'Tax', turnover: 'Turnover', profit: 'Profit',
   amount: 'Amount', rate: 'Rate %', years: 'Years', value: 'End value', plan: 'Plan', people: 'People', ages: 'Ages',
   cover: 'Cover', estimate: 'Estimate', loanType: 'Loan', emi: 'EMI', gains: 'Capital gains', mode: 'Mode', gst: 'GST', total: 'Total',
@@ -44,7 +45,7 @@ const AdminCalculatorLeads = () => {
   const names = useMemo(() => [...new Set(leads.map((l) => l.calculator))].sort(), [leads]);
   const shown = leads.filter((l) =>
     (calculator === 'all' || l.calculator === calculator)
-    && `${l.name} ${l.phone} ${l.email}`.toLowerCase().includes(search.trim().toLowerCase()));
+    && `${l.name} ${l.phone} ${l.email} ${l.details?.ref || ''}`.toLowerCase().includes(search.trim().toLowerCase()));
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this record? This cannot be undone.')) return;
@@ -75,7 +76,7 @@ const AdminCalculatorLeads = () => {
         <p className="text-slate-500 mb-8">Who used which calculator, newest first.</p>
 
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
-          <input type="search" aria-label="Search by name, phone or email" placeholder="Search name, phone or email"
+          <input type="search" aria-label="Search by name, phone, email or reference number" placeholder="Search name, phone, email or ref no."
             value={search} onChange={(e) => setSearch(e.target.value)} className={`${control} flex-grow`} />
           <select aria-label="Calculator" value={calculator} onChange={(e) => setCalculator(e.target.value)} className={control}>
             <option value="all">All calculators</option>

@@ -25,6 +25,11 @@ const GstCalculator = () => {
         ['Total GST', inr2(r.tax)],
         ['Total with GST', inr2(r.total), true],
       ],
+      inputs: [
+        ['Calculation', inclusive ? 'Remove GST from a bill' : 'Add GST to a price'],
+        ['Amount entered', inr2(num(amount))], ['GST rate', `${rate}%`],
+        ['Buyer', place === 'other' ? 'Another state' : 'Same state'],
+      ],
       details: { mode: inclusive ? 'Remove GST' : 'Add GST', amount: num(amount), rate: Number(rate), gst: r.tax, total: r.total },
     };
   };
