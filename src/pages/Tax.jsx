@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FiPhone, FiCheckCircle, FiShield, FiArrowRight } from 'react-icons/fi';
+import CharteredAccountant from '../components/ui/CharteredAccountant';
 import { LuCalculator } from 'react-icons/lu';
 
 const Tax = () => {
@@ -146,6 +147,8 @@ const Tax = () => {
             </div>
           </div>
         </section>
+
+        <CharteredAccountant />
 
         {/* CTA Section */}
         <section className="py-20">

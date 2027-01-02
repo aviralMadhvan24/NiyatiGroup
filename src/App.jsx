@@ -4,6 +4,7 @@ import Layout from './components/layout/Layout';
 import { AuthProvider } from './context/AuthContext.jsx';
 import ProtectedRoute from './components/layout/ProtectedRoutes';
 import AdminRoute from './components/layout/AdminRoute';
+import StaffRoute from './components/layout/StaffRoute';
 import Home from './pages/Home';
 
 // Every page except Home loads on demand, so the first visit stays fast.
@@ -38,6 +39,8 @@ const LoanEligibilityCalculator = lazy(() => import('./pages/LoanEligibilityCalc
 const HraCalculator = lazy(() => import('./pages/HraCalculator.jsx'));
 const GoalCalculator = lazy(() => import('./pages/GoalCalculator.jsx'));
 const AdminCalculatorLeads = lazy(() => import('./pages/AdminCalculatorLeads.jsx'));
+const StaffWork = lazy(() => import('./pages/StaffWork.jsx'));
+const AdminStaff = lazy(() => import('./pages/AdminStaff.jsx'));
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center" role="status" aria-label="Loading">
@@ -99,6 +102,8 @@ function App() {
             <Route path="/admin/genericjobapplications" element={<AdminRoute><AdminGenericApplications /></AdminRoute>} />
             <Route path="/admin/loanapplications" element={<AdminRoute><AdminLoanApplications /></AdminRoute>} />
             <Route path="/admin" element={<AdminRoute><AdminPage /></AdminRoute>} />
+            <Route path="/admin/staff" element={<AdminRoute><AdminStaff /></AdminRoute>} />
+            <Route path="/staff" element={<StaffRoute><StaffWork /></StaffRoute>} />
             <Route path="/loanapply" element={<ProtectedRoute><LoanApplyForm /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>

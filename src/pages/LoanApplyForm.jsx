@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { notifyOffice } from '../lib/notify';
 import { motion } from "framer-motion";
 import { FiArrowRight, FiShield, FiCheck } from "react-icons/fi";
 import { FaRupeeSign } from 'react-icons/fa';
@@ -41,6 +42,8 @@ const LoanApplyForm = () => {
         createdAt: serverTimestamp(),
       });
 
+      const { offerTitle, name, email, phone, city, loanAmount, tenure } = formData;
+      notifyOffice(`Loan application: ${name}`, { offerTitle, name, email, phone, city, loanAmount, tenure, more: 'Full details are in Admin, Loan Applications' });
       alert("Loan application submitted!");
       setFormData({
         offerTitle: '',

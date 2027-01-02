@@ -6,7 +6,8 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { db } from '../firebase';
 import { PHONES, SERVICES, TAGLINE, WHATSAPP } from '../config/site';
 import CalculatorCard from '../components/calculators/CalculatorCard';
-import Offices from '../components/ui/Offices';
+import CharteredAccountant from '../components/ui/CharteredAccountant';
+import Office from '../components/ui/Office';
 import SectionTitle from '../components/ui/SectionTitle';
 import ServiceIcon from '../components/ui/ServiceIcon';
 import logoFull from '../assets/niyati-logo-full.webp';
@@ -160,10 +161,12 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Offices */}
-      <section className="container mx-auto px-4 md:px-6 py-14 md:py-20">
-        <SectionTitle>Our <span className="text-gold-600">Offices</span></SectionTitle>
-        <Offices />
+      <CharteredAccountant />
+
+      {/* Office */}
+      <section className="container mx-auto px-4 md:px-6 pb-14 md:pb-20">
+        <SectionTitle>Our <span className="text-gold-600">Office</span></SectionTitle>
+        <Office />
       </section>
 
       <section className="bg-teal-700 border-y-4 border-gold-500">

@@ -27,10 +27,10 @@ const EMICalculator = () => {
   const [tenure, setTenure] = useState('');
   const [emiResult, setEmiResult] = useState(null);
   const [showAmortization, setShowAmortization] = useState(false);
-  const { user } = useAuth();
-  const [name, setName] = useState(user?.displayName || '');
+  const { visitor } = useAuth();
+  const [name, setName] = useState(visitor.name);
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState(user?.email || '');
+  const [email, setEmail] = useState(visitor.email);
 
   const { min, max } = RATE_LIMITS[loanType];
   const rate = parseFloat(interestRate);

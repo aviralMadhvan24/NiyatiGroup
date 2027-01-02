@@ -1,5 +1,5 @@
 import logoUrl from '../assets/niyati-logo-print.png';
-import { EMAIL, OFFICES, PHONES, TAGLINE } from '../config/site';
+import { EMAIL, OFFICE, PHONES, TAGLINE } from '../config/site';
 
 // Builds an A4 report on Niyati Group letterhead. jsPDF is loaded only when someone asks for a PDF.
 // Its built-in fonts have no rupee sign, so amounts are written as "Rs."
@@ -41,8 +41,8 @@ const drawLetterhead = (doc, logo) => {
 
   doc.setFontSize(8.5).setTextColor(...GREY);
   [
-    ...OFFICES.flatMap(({ lines }) => lines), PHONES.map(({ label }) => label).join(', '), `${EMAIL}  |  www.niyatigroup.co.in`,
-  ].forEach((line, i) => doc.text(line, RIGHT, 12 + i * 4.6, { align: 'right' }));
+    ...OFFICE.lines, PHONES.map(({ label }) => label).join(', '), `${EMAIL}  |  www.niyatigroup.co.in`,
+  ].forEach((line, i) => doc.text(line, RIGHT, 16 + i * 5, { align: 'right' }));
 
   doc.setDrawColor(...GOLD).setLineWidth(0.6).line(LEFT, 40, RIGHT, 40);
   return 51;

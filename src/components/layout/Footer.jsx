@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaFacebookF, FaInstagram, FaTwitter } from 'react-icons/fa';
 import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
-import { EMAIL, OFFICES, PHONES, SERVICES, SOCIALS, TAGLINE, WHATSAPP } from '../../config/site';
+import { EMAIL, OFFICE, PHONES, SERVICES, SOCIALS, TAGLINE, WHATSAPP } from '../../config/site';
 import logo from '../../assets/niyati-logo-horizontal.webp';
 
 const SOCIAL_ICONS = [
@@ -62,12 +62,10 @@ const Footer = () => (
         <div className="lg:col-span-3">
           <h3 className={heading}>Contact Us</h3>
           <address className="not-italic space-y-4">
-            {OFFICES.map(({ name, lines }) => (
-              <p key={name} className="flex gap-3">
-                <FiMapPin className="text-gold-400 text-lg shrink-0 mt-0.5" aria-hidden="true" />
-                <span><strong className="text-white">{name}</strong><br />{lines[0]}<br />{lines[1]}</span>
-              </p>
-            ))}
+            <p className="flex gap-3">
+              <FiMapPin className="text-gold-400 text-lg shrink-0 mt-0.5" aria-hidden="true" />
+              <a href={OFFICE.directions} target="_blank" rel="noopener noreferrer" className={link}>{OFFICE.lines[0]}<br />{OFFICE.lines[1]}</a>
+            </p>
             <p className="flex gap-3">
               <FiPhone className="text-gold-400 text-lg shrink-0 mt-0.5" aria-hidden="true" />
               <span className="flex flex-col gap-1">

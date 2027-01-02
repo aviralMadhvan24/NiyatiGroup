@@ -1,6 +1,6 @@
 import React from 'react';
 import ContactForm from '../components/sections/ContactForm';
-import Offices from '../components/ui/Offices';
+import Office from '../components/ui/Office';
 import SectionTitle from '../components/ui/SectionTitle';
 import { motion } from 'framer-motion';
 
@@ -54,8 +54,8 @@ const Contact = () => {
         </div>
 
         <div className="mt-16 md:mt-20 max-w-6xl mx-auto">
-          <SectionTitle>Visit our <span className="text-gold-600">offices</span></SectionTitle>
-          <Offices />
+          <SectionTitle>Visit our <span className="text-gold-600">office</span></SectionTitle>
+          <Office />
         </div>
       </div>
     </div>

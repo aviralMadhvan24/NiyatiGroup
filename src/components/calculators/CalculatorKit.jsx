@@ -108,10 +108,10 @@ export const ResultActions = ({ report }) => {
 export const CalculatorPage = ({
   name: calculator, title, intro, disclaimer, calculate, tabs, children, renderExtra,
 }) => {
-  const { user } = useAuth();
-  const [name, setName] = useState(user?.displayName || '');
+  const { visitor } = useAuth();
+  const [name, setName] = useState(visitor.name);
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState(user?.email || '');
+  const [email, setEmail] = useState(visitor.email);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const resultRef = useRef(null);
