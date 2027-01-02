@@ -17,7 +17,7 @@ const Layout = ({ children }) => {
     <Navbar />
     <main className="pt-[76px] xl:pt-[112px]">{children}</main>
     <Footer />
-    <WhatsAppButton />
+    {!/^\/(admin|staff)/.test(pathname) && <WhatsAppButton />}
     <ScrollToTop />
   </div>
   );

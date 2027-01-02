@@ -11,7 +11,9 @@ import {
   X,
   Clock
 } from 'lucide-react';
-import { EMAIL, OFFICES, PHONES, SOCIALS } from '../../config/site';
+import { EMAIL, OFFICE, PHONES, SOCIALS } from '../../config/site';
+import { sendContactMessage } from '../../lib/notify';
+import { PHONE_PATTERN } from '../../lib/format';
 
 const SOCIAL_LINKS = [
   { name: 'Facebook', icon: <Facebook className="w-5 h-5" />, url: SOCIALS.facebook },
@@ -25,6 +27,7 @@ const ContactForm = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     service: '',
     message: ''
   });
@@ -40,27 +43,11 @@ const ContactForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch("https://formspree.io/f/xjkokeey", {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        alert('Thank you for your message! We will contact you soon.');
-        setFormData({
-          name: '',
-          email: '',
-          service: '',
-          message: ''
-        });
-      } else {
-        throw new Error('Form submission failed');
-      }
+      await sendContactMessage(formData);
+      alert('Thank you for your message! We will contact you soon.');
+      setFormData({ name: '', email: '', phone: '', service: '', message: '' });
     } catch (error) {
-      alert('There was an error submitting your form. Please try again later.');
+      alert('Your message could not be sent. Please call or WhatsApp us instead.');
       console.error('Form submission error:', error);
     }
   };
@@ -100,6 +87,23 @@ const ContactForm = () => {
                 placeholder="john@example.com"
               />
             </div>
+          </div>
+
+          <div>
+            <label htmlFor="phone" className="block text-slate-700 mb-2 text-sm font-bold">Mobile Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              required
+              autoComplete="tel"
+              pattern={PHONE_PATTERN}
+              title="10-digit Indian mobile number"
+              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent text-slate-800 placeholder-slate-400 font-medium transition-all"
+              placeholder="98765 43210"
+            />
           </div>
 
           <div>
@@ -164,10 +168,8 @@ const ContactForm = () => {
                 <MapPin className="w-5 h-5 text-teal-300" />
               </div>
               <div className="text-sm">
-                 <p className="font-bold">Offices</p>
-                 {OFFICES.map(({ name, lines }) => (
-                   <p key={name} className="text-teal-100 mb-3"><strong>{name}</strong><br />{lines[0]}<br />{lines[1]}</p>
-                 ))}
+                 <p className="font-bold">Office</p>
+                 <p className="text-teal-100">{OFFICE.lines[0]}<br />{OFFICE.lines[1]}</p>
               </div>
             </div>
 

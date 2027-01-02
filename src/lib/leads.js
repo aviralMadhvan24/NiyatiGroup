@@ -1,8 +1,8 @@
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { db } from '../firebase';
+import { notifyOffice } from './notify';
 
 export const LEADS_COLLECTION = 'calculatorLeads';
-const FALLBACK_URL = 'https://formspree.io/f/meozelgj'; // emails the lead if the database refuses it
 
 let last = { key: '', ref: '' };
 
@@ -16,24 +16,18 @@ const newReference = () => {
 };
 
 const store = async (lead) => {
+  const { calculator, name, phone, email, details } = lead;
+  const figures = Object.entries(details).map(([key, value]) => `${key}: ${value}`).join(', ');
+  notifyOffice(`${calculator}: ${name}`, { calculator, name, phone, email, details: figures });
   try {
     await addDoc(collection(db, LEADS_COLLECTION), { ...lead, createdAt: serverTimestamp() });
   } catch (error) {
-    console.error('Could not save calculator lead, emailing it instead:', error);
-    try {
-      await fetch(FALLBACK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...lead, details: JSON.stringify(lead.details) }),
-      });
-    } catch (fallbackError) {
-      console.error('Could not email calculator lead:', fallbackError);
-    }
+    console.error('Could not save calculator lead:', error);
   }
 };
 
 // Records who used which calculator and returns its reference number at once.
-// Saving happens in the background and never throws: a failed save must not
+// Saving and emailing happen in the background and never throw: a failed save must not
 // stop the visitor from seeing their result.
 export const saveLead = ({ calculator, name, phone, email, details }) => {
   const lead = { calculator, name: name.trim(), phone: phone.trim(), email: (email || '').trim(), details };

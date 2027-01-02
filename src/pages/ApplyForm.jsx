@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { notifyOffice } from '../lib/notify';
 import { motion, AnimatePresence } from "framer-motion";
 import { FiBriefcase, FiUploadCloud, FiFileText, FiArrowRight, FiCreditCard, FiX } from "react-icons/fi";
 import { useAuth } from "../context/AuthContext";
@@ -106,6 +107,7 @@ const ApplyForm = () => {
         createdAt: serverTimestamp(),
       });
 
+      notifyOffice(`Job application: ${applicant.name}`, { jobTitle, ...applicant, more: 'CV and payment screenshot are in Admin, Job Applications' });
       alert("Application submitted successfully!");
       setFile(null);
       setPaymentFile(null);

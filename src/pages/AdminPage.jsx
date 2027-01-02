@@ -1,11 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiBriefcase, FiFileText, FiUsers, FiSettings, FiArrowRight, FiPieChart } from 'react-icons/fi';
+import { FiBriefcase, FiFileText, FiUsers, FiSettings, FiArrowRight, FiPieChart, FiClipboard } from 'react-icons/fi';
 import { FaRupeeSign } from 'react-icons/fa';
 
 const AdminPage = () => {
   const adminModules = [
+    {
+      title: 'Employees and Work',
+      description: 'Create employee logins and see how much work each person did',
+      path: '/admin/staff',
+      icon: <FiClipboard />,
+      color: 'bg-amber-50 text-amber-600 border-amber-100'
+    },
     {
       title: 'Calculator Users',
       description: 'See who used the tax, investment, insurance and EMI calculators',

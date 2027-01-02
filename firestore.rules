@@ -9,6 +9,40 @@ service cloud.firestore {
         && request.auth.token.email == 'niyatigroup1@gmail.com'
         && request.auth.token.email_verified == true;
     }
+    // An employee whose access the admin has not stopped.
+    function isStaff() {
+      return signedIn()
+        && get(/databases/$(database)/documents/staff/$(request.auth.uid)).data.active == true;
+    }
+
+    // Employees: only the admin adds or changes them; each can read their own record.
+    match /staff/{uid} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list, write: if isAdmin();
+    }
+
+    // Work entries: an employee adds and reads only their own, and can later change
+    // just the status. Only the admin sees everyone's or deletes.
+    match /workLogs/{id} {
+      allow create: if isStaff()
+        && request.resource.data.keys().hasAll(['uid', 'date', 'month', 'type', 'status', 'customer', 'quantity', 'note', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'date', 'month', 'type', 'status', 'customer', 'quantity', 'note', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.month.matches('[0-9]{4}-[0-9]{2}')
+        && request.resource.data.date.matches(request.resource.data.month + '-[0-9]{2}')
+        && request.resource.data.type is string && request.resource.data.type.size() <= 40
+        && request.resource.data.status in ['Done', 'In progress']
+        && request.resource.data.customer is string && request.resource.data.customer.size() <= 100
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.quantity is int && request.resource.data.quantity >= 1 && request.resource.data.quantity <= 999
+        && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin() || (isStaff() && resource.data.uid == request.auth.uid);
+      allow update: if isStaff() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['Done', 'In progress']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
 
     // Public listings: the home page reads these before anyone logs in.
     match /jobPosts/{id} {

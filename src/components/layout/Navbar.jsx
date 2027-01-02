@@ -13,7 +13,7 @@ import logo from '../../assets/niyati-logo-horizontal.webp';
 const Navbar = () => {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [protectedRouteTarget, setProtectedRouteTarget] = useState(null);
-  const { user, logout } = useAuth();
+  const { user, staff, logout } = useAuth();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -21,7 +21,8 @@ const Navbar = () => {
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const navRef = useRef(null);
 
-  const isAdmin = user && user.email === ADMIN_EMAIL;
+  // The extra menu link for the admin or an employee
+  const workLink = user?.email === ADMIN_EMAIL ? { path: '/admin', name: 'Admin' } : staff?.active && { path: '/staff', name: 'My work' };
 
   const protectedRoutes = [
     '/tax', '/loans', '/investment', '/recruitment', '/faq', '/contact', '/jobpost', '/addloan'
@@ -194,11 +195,11 @@ const Navbar = () => {
                 </div>
               ))}
 
-              {isAdmin && (
+              {workLink && (
                 <NavLink
-                  to="/admin"
+                  to={workLink.path}
                   onClick={(e) => {
-                    if (!handleNavigation('/admin')) {
+                    if (!handleNavigation(workLink.path)) {
                       e.preventDefault();
                     }
                   }}
@@ -211,7 +212,7 @@ const Navbar = () => {
                   }
                 >
                   <FiUser />
-                  <span className="ml-2">Admin</span>
+                  <span className="ml-2">{workLink.name}</span>
                 </NavLink>
               )}
 
@@ -268,7 +269,7 @@ const Navbar = () => {
               <div className="px-4 py-3">
                 {user && (
                   <div className="mb-4 p-3 bg-teal-50 rounded-lg">
-                    <p className="font-medium text-slate-800">{user.displayName || 'User'}</p>
+                    <p className="font-medium text-slate-800">{user.displayName || staff?.name || 'User'}</p>
                     <p className="text-xs text-slate-500">{user.email}</p>
                   </div>
                 )}
@@ -343,10 +344,10 @@ const Navbar = () => {
                     </div>
                   ))}
 
-                  {isAdmin && (
+                  {workLink && (
                     <NavLink
-                      to="/admin"
-                      onClick={() => handleNavigation('/admin')}
+                      to={workLink.path}
+                      onClick={() => handleNavigation(workLink.path)}
                       className={({ isActive }) =>
                         `px-3 py-2.5 text-sm font-medium flex items-center rounded-lg ${
                           isActive ? 'text-teal-700 bg-teal-50' : 'text-slate-900 hover:text-teal-700'
@@ -354,7 +355,7 @@ const Navbar = () => {
                       }
                     >
                       <FiUser />
-                      <span className="ml-2">Admin</span>
+                      <span className="ml-2">{workLink.name}</span>
                     </NavLink>
                   )}
                 </div>

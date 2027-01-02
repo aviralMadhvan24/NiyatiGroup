@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FiInfo, FiArrowRight } from 'react-icons/fi';
+import { sendPasswordLink, staffError } from '../lib/staff';
 import logoFull from '../assets/niyati-logo-full.webp';
 import { FcGoogle } from 'react-icons/fc';
 
@@ -10,7 +11,7 @@ const Login = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   
-  const { googleLogin } = useAuth();
+  const { login, googleLogin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from || '/';
@@ -26,6 +27,42 @@ const Login = () => {
       console.error(err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const [staffOpen, setStaffOpen] = useState(Boolean(location.state?.staff));
+  const [staffForm, setStaffForm] = useState({ email: '', password: '' });
+  const [notice, setNotice] = useState('');
+
+  const handleStaffLogin = async (e) => {
+    e.preventDefault();
+    setError('');
+    setNotice('');
+    setLoading(true);
+    try {
+      await login(staffForm.email.trim(), staffForm.password);
+      navigate('/staff', { replace: true });
+    } catch (err) {
+      console.error(err);
+      setError(staffError(err));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    setError('');
+    setNotice('');
+    if (!staffForm.email.trim()) {
+      setError('Type your login ID (email) first.');
+      return;
+    }
+    try {
+      await sendPasswordLink(staffForm.email.trim());
+      setNotice('If this ID is registered, a link to set a new password has been emailed to it.');
+    } catch (err) {
+      console.error(err);
+      setError(staffError(err));
     }
   };
 
@@ -105,7 +142,25 @@ const Login = () => {
               </motion.button>
            </div>
 
-           <div className="mt-12 pt-8 border-t border-slate-50 text-center">
+           <div className="mt-8 pt-6 border-t border-slate-200">
+              <button type="button" aria-expanded={staffOpen} onClick={() => setStaffOpen(!staffOpen)}
+                className="w-full py-2 text-teal-700 font-bold text-sm cursor-pointer">Employee login</button>
+              {staffOpen && (
+                <form onSubmit={handleStaffLogin} className="mt-4 space-y-4">
+                  <label className="block"><span className="block text-slate-700 font-bold mb-2 text-sm">Login ID (email)</span>
+                    <input type="email" required autoComplete="username" value={staffForm.email} onChange={(e) => setStaffForm((prev) => ({ ...prev, email: e.target.value }))}
+                      className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl font-medium focus:ring-2 focus:ring-teal-500" /></label>
+                  <label className="block"><span className="block text-slate-700 font-bold mb-2 text-sm">Password</span>
+                    <input type="password" required autoComplete="current-password" value={staffForm.password} onChange={(e) => setStaffForm((prev) => ({ ...prev, password: e.target.value }))}
+                      className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl font-medium focus:ring-2 focus:ring-teal-500" /></label>
+                  <button type="submit" disabled={loading} className="w-full py-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold disabled:opacity-50 cursor-pointer">Log in</button>
+                  <button type="button" onClick={handleForgotPassword} className="w-full py-2 text-sm text-slate-600 underline cursor-pointer">Forgot password</button>
+                  {notice && <p role="status" className="text-sm text-teal-700 font-bold">{notice}</p>}
+                </form>
+              )}
+           </div>
+
+           <div className="mt-8 pt-6 border-t border-slate-50 text-center">
               <p className="text-slate-400 text-[10px] font-black uppercase tracking-[0.2em] leading-relaxed">
                 Secure Authentication <br />
                 Managed by Google Firebase

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { OFFICES } from '../config/site';
+import { OFFICE } from '../config/site';
 import logo from '../assets/niyati-logo-horizontal.webp';
 import { FIRST_SALARY_PERCENT, REGISTRATION_FEE } from '../config/placementFee';
 import { FiArrowLeft, FiCheck, FiLock, FiShield, FiUser, FiBook, FiBriefcase, FiTrendingUp } from 'react-icons/fi';
@@ -127,7 +127,7 @@ const LegalPages = ({ page }) => {
                       { h: "1. Information We Collect", p: "We collect personal information when you register, use our services, or communicate with us. This may include contact info, financial details, and employment history. When you use a calculator, we save your name, phone number, email and the figures you enter." },
                       { h: "2. How We Use Information", p: "We use your information to provide and improve our services, process transactions, and comply with legal obligations. We do not sell your personal information." },
                       { h: "3. Data Protection", p: "We implement industry-standard security measures to protect your information. All financial transactions are encrypted using SSL technology." },
-                      { h: "4. Third-Party Services", p: "We may use trusted third-party services to process payments and verify information. These partners are required to maintain strict confidentiality." }
+                      { h: "4. Third-Party Services", p: "We may use trusted third-party services to process payments, verify information, and send us your form entries by email. These partners are required to maintain strict confidentiality." }
                     ].map((item, i) => (
                       <div key={i}>
                         <h3 className="font-black text-slate-800 mb-3 text-lg">{item.h}</h3>
@@ -144,9 +144,9 @@ const LegalPages = ({ page }) => {
               <h2 className="text-2xl font-black text-slate-800 mb-8">Official Contact</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="bg-slate-50 rounded-[2rem] p-8 border border-slate-100">
-                  <h3 className="font-black text-slate-800 mb-3">Our Offices</h3>
+                  <h3 className="font-black text-slate-800 mb-3">Our Office</h3>
                   <p className="text-slate-500 text-sm font-medium leading-relaxed mb-4">
-                    {OFFICES.map(({ name, lines }) => <span key={name} className="block mb-3"><strong>{name}</strong><br />{lines[0]}<br />{lines[1]}</span>)}
+                    {OFFICE.lines[0]}<br />{OFFICE.lines[1]}
                   </p>
                 </div>
                 

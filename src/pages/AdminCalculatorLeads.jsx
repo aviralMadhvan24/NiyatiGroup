@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { collection, deleteDoc, doc, getDocs, orderBy, query } from 'firebase/firestore';
 import { FiDownload, FiMessageCircle, FiPhone, FiTrash2 } from 'react-icons/fi';
 import { db } from '../firebase';
+import { downloadCsv } from '../lib/csv';
 import { LEADS_COLLECTION } from '../lib/leads';
 
 const LABELS = {
@@ -17,12 +18,6 @@ const MONEY = ['income', 'tax', 'turnover', 'profit', 'amount', 'value', 'emi', 
 const show = (key, value) => (MONEY.includes(key) ? `₹${Number(value).toLocaleString('en-IN')}` : String(value));
 const describe = (details = {}) => Object.entries(details).map(([k, v]) => `${LABELS[k] || k}: ${show(k, v)}`).join(' | ');
 const whatsappNumber = (phone) => `91${phone.replace(/\D/g, '').slice(-10)}`;
-
-// A leading = + - or @ would run as a formula when the file is opened in Excel.
-const csvCell = (value) => {
-  const text = String(value ?? '');
-  return `"${(/^[=+\-@\t\r]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
-};
 
 const AdminCalculatorLeads = () => {
   const [leads, setLeads] = useState([]);
@@ -59,13 +54,8 @@ const AdminCalculatorLeads = () => {
   };
 
   const exportCsv = () => {
-    const rows = [['Date', 'Calculator', 'Name', 'Phone', 'Email', 'Details'],
-      ...shown.map((l) => [l.createdAt?.toLocaleString('en-IN') || '', l.calculator, l.name, l.phone, l.email, describe(l.details)])];
-    const blob = new Blob(['\uFEFF', rows.map((r) => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = Object.assign(document.createElement('a'), { href: url, download: 'calculator-users.csv' });
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadCsv('calculator-users.csv', [['Date', 'Calculator', 'Name', 'Phone', 'Email', 'Details'],
+      ...shown.map((l) => [l.createdAt?.toLocaleString('en-IN') || '', l.calculator, l.name, l.phone, l.email, describe(l.details)])]);
   };
 
   const control = 'px-4 py-3 bg-white border border-slate-200 rounded-xl font-medium';

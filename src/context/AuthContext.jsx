@@ -7,18 +7,32 @@ import {
   signInWithPopup,
   GoogleAuthProvider
 } from "firebase/auth";
-import { auth, provider } from "../firebase";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db, provider } from "../firebase";
+import { ADMIN_EMAIL } from "../config/admin";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  // The employee record: undefined while it is being checked, null for everyone who is not an employee.
+  const [staff, setStaff] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
+      const check = Boolean(user) && user.email !== ADMIN_EMAIL;
+      setStaff(check ? undefined : null);
       setUser(user);
       setLoading(false);
+      if (!check) return;
+      const settle = (record) => { if (auth.currentUser?.uid === user.uid) setStaff(record); };
+      getDoc(doc(db, "staff", user.uid))
+        .then((snapshot) => settle(snapshot.exists() ? snapshot.data() : null))
+        .catch((error) => {
+          console.error("Could not check employee access:", error);
+          settle(null);
+        });
     });
     return () => unsubscribe();
   }, []);
@@ -45,8 +59,12 @@ export const AuthProvider = ({ children }) => {
     </div>
   );
 
+  // Fills in calculator forms. Blank for the office, who use them for customers.
+  const isCustomer = user && staff === null && user.email !== ADMIN_EMAIL;
+  const visitor = { name: (isCustomer && user.displayName) || "", email: (isCustomer && user.email) || "" };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, googleLogin, logout }}>
+    <AuthContext.Provider value={{ user, visitor, staff, loading, login, googleLogin, logout }}>
       {children}
     </AuthContext.Provider>
   );

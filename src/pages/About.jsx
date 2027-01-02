@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import AboutSection from '../components/sections/AboutSection';
 import { Link } from 'react-router-dom';
+import CharteredAccountant from '../components/ui/CharteredAccountant';
 import { FiCheckCircle } from 'react-icons/fi';
 
 const About = () => {
@@ -63,6 +64,8 @@ const About = () => {
              </div>
           </motion.div>
         </section>
+
+        <CharteredAccountant />
 
         {/* Core Values Section */}
         <section className="container mx-auto px-4 sm:px-6 py-12">

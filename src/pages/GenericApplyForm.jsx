@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { notifyOffice } from '../lib/notify';
 import { motion, AnimatePresence } from "framer-motion";
 import { FiUsers, FiMail, FiPhone, FiMapPin, FiBriefcase, FiUploadCloud, FiCreditCard, FiX, FiCheck, FiArrowRight } from "react-icons/fi";
 import PlacementTerms from "../components/ui/PlacementTerms";
@@ -95,6 +96,8 @@ const GenericApplyForm = () => {
         createdAt: serverTimestamp()
       });
 
+      const { name, email, phone, location, experience } = formData;
+      notifyOffice(`Resume received: ${name}`, { name, email, phone, location, experience, more: 'CV and payment screenshot are in Admin, Talent Pool' });
       alert("Application submitted successfully!");
 
       setFormData({
